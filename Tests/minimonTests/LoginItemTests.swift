@@ -1,6 +1,6 @@
 import ServiceManagement
 import XCTest
-@testable import sysbar
+@testable import minimon
 
 private final class FakeLoginItemService: LoginItemService {
   var status: SMAppService.Status = .notRegistered

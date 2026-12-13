@@ -3,7 +3,7 @@ import AppKit
 // Pure formatting for the About panel. Takes plain values, never reads Bundle or
 // FileManager itself, so every branch is unit-testable.
 enum AboutInfo {
-  static let releaseDateKey = "SysbarReleaseDate"
+  static let releaseDateKey = "MinimonReleaseDate"
 
   static func releaseDate(plistValue: String?, fallback: Date) -> Date {
     guard let plistValue, !plistValue.isEmpty, let parsed = parser.date(from: plistValue) else {

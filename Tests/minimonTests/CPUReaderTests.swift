@@ -1,5 +1,5 @@
 import XCTest
-@testable import sysbar
+@testable import minimon
 
 final class CPUReaderTests: XCTestCase {
   func test_firstSampleReturnsZero() {

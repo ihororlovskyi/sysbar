@@ -21,12 +21,12 @@ jobs:
       - name: Run tests
         run: |
           xcodebuild test \
-            -project sysbar.xcodeproj \
-            -scheme sysbar \
+            -project minimon.xcodeproj \
+            -scheme minimon \
             -destination 'platform=macOS,arch=arm64' \
             -enableCodeCoverage YES \
             | xcpretty || (xcodebuild test \
-              -project sysbar.xcodeproj \
-              -scheme sysbar \
+              -project minimon.xcodeproj \
+              -scheme minimon \
               -destination 'platform=macOS,arch=arm64' \
               -enableCodeCoverage YES)

@@ -1,5 +1,5 @@
 import XCTest
-@testable import sysbar
+@testable import minimon
 
 final class MetricsSamplerTests: XCTestCase {
   func test_emitsSnapshotsAtConfiguredInterval() async throws {

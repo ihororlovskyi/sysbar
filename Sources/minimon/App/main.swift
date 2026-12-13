@@ -3,7 +3,9 @@ import Combine
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
-  private let preferences = Preferences()
+  private let preferences = Preferences(
+    legacyDefaults: UserDefaults(suiteName: Preferences.legacyDomain)
+  )
   private var sampler: MetricsSampler!
   private var controller: StatusBarController!
   private var samplerTask: Task<Void, Error>?

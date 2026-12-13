@@ -1,5 +1,5 @@
 import XCTest
-@testable import sysbar
+@testable import minimon
 
 @MainActor
 final class StatusBarViewSnapshotTests: XCTestCase {
