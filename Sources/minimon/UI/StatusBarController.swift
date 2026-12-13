@@ -3,7 +3,7 @@ import Combine
 
 @MainActor
 final class StatusBarController: NSObject {
-  static let repositoryURL = URL(string: "https://github.com/ihororlovskyi/sysbar")!
+  static let repositoryURL = URL(string: "https://github.com/ihororlovskyi/minimon")!
 
   private let statusItem: NSStatusItem
   private let view: StatusBarView
@@ -24,7 +24,7 @@ final class StatusBarController: NSObject {
     let initialWidth = StatusBarView.width(for: preferences.metricVisibility)
     self.statusItem = NSStatusBar.system.statusItem(withLength: initialWidth)
     self.view = StatusBarView(frame: NSRect(x: 0, y: 0, width: initialWidth, height: NSStatusBar.system.thickness))
-    self.menu = NSMenu(title: "sysbar")
+    self.menu = NSMenu(title: "minimon")
     super.init()
 
     statusItem.button?.addSubview(view)
@@ -121,12 +121,12 @@ final class StatusBarController: NSObject {
     loginItemMenuItem.action = #selector(toggleLaunchAtLogin)
     menu.addItem(loginItemMenuItem)
 
-    let about = NSMenuItem(title: "About sysbar", action: #selector(showAbout), keyEquivalent: "")
+    let about = NSMenuItem(title: "About minimon", action: #selector(showAbout), keyEquivalent: "")
     about.target = self
     menu.addItem(about)
 
     menu.addItem(.separator())
-    let quit = NSMenuItem(title: "Quit sysbar", action: #selector(quitApp), keyEquivalent: "q")
+    let quit = NSMenuItem(title: "Quit minimon", action: #selector(quitApp), keyEquivalent: "q")
     quit.target = self
     menu.addItem(quit)
   }
@@ -140,7 +140,7 @@ final class StatusBarController: NSObject {
     // behind whatever window has focus.
     NSApp.activate(ignoringOtherApps: true)
     NSApplication.shared.orderFrontStandardAboutPanel(options: [
-      .applicationName: "sysbar",
+      .applicationName: "minimon",
       .applicationVersion: Self.appVersion,
       .version: Self.buildVersion,
       .credits: AboutInfo.credits(dateText: AboutInfo.format(date), repositoryURL: Self.repositoryURL),
@@ -217,7 +217,7 @@ final class StatusBarController: NSObject {
       \(error.localizedDescription)
 
       Registration usually fails when the app runs from outside /Applications. \
-      Move sysbar.app to /Applications and try again.
+      Move minimon.app to /Applications and try again.
       """
     alert.alertStyle = .warning
     alert.runModal()

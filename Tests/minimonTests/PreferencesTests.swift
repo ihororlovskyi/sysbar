@@ -1,6 +1,6 @@
 import XCTest
 import Combine
-@testable import sysbar
+@testable import minimon
 
 final class PreferencesTests: XCTestCase {
   private var defaults: UserDefaults!
@@ -8,7 +8,7 @@ final class PreferencesTests: XCTestCase {
   private var cancellables: Set<AnyCancellable> = []
 
   override func setUp() {
-    suiteName = "sysbar-tests-\(UUID().uuidString)"
+    suiteName = "minimon-tests-\(UUID().uuidString)"
     defaults = UserDefaults(suiteName: suiteName)!
   }
 
@@ -109,5 +109,40 @@ final class PreferencesTests: XCTestCase {
     defaults.set(false, forKey: Preferences.showGPUKey)
     defaults.set(false, forKey: Preferences.showRAMKey)
     XCTAssertEqual(Preferences(defaults: defaults).metricVisibility, .defaults)
+  }
+
+  func test_legacySettingsAreMigratedOnce() {
+    let legacyName = "minimon-legacy-tests-\(UUID().uuidString)"
+    let legacy = UserDefaults(suiteName: legacyName)!
+    defer { legacy.removePersistentDomain(forName: legacyName) }
+    legacy.set(5.0, forKey: "sysbar.refreshIntervalSeconds")
+    legacy.set(false, forKey: "sysbar.show.gpu")
+    legacy.set(true, forKey: "sysbar.show.ram")
+
+    let prefs = Preferences(defaults: defaults, legacyDefaults: legacy)
+    XCTAssertEqual(prefs.refreshIntervalSeconds, 5)
+    XCTAssertEqual(prefs.metricVisibility, MetricVisibility(cpu: true, gpu: false, ram: true))
+    XCTAssertTrue(defaults.bool(forKey: Preferences.legacyMigrationDoneKey))
+
+    // Later changes in the new domain are not overwritten by a second launch.
+    prefs.refreshIntervalSeconds = 2
+    legacy.set(0.5, forKey: "sysbar.refreshIntervalSeconds")
+    XCTAssertEqual(Preferences(defaults: defaults, legacyDefaults: legacy).refreshIntervalSeconds, 2)
+  }
+
+  func test_legacyMigrationKeepsExistingNewValues() {
+    let legacyName = "minimon-legacy-tests-\(UUID().uuidString)"
+    let legacy = UserDefaults(suiteName: legacyName)!
+    defer { legacy.removePersistentDomain(forName: legacyName) }
+    legacy.set(5.0, forKey: "sysbar.refreshIntervalSeconds")
+    defaults.set(0.5, forKey: Preferences.refreshIntervalKey)
+
+    XCTAssertEqual(Preferences(defaults: defaults, legacyDefaults: legacy).refreshIntervalSeconds, 0.5)
+  }
+
+  func test_noLegacyDomainKeepsDefaults() {
+    let prefs = Preferences(defaults: defaults, legacyDefaults: nil)
+    XCTAssertEqual(prefs.refreshIntervalSeconds, 1)
+    XCTAssertEqual(prefs.metricVisibility, .defaults)
   }
 }

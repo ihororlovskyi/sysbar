@@ -15,20 +15,32 @@ struct MetricVisibility: Equatable, Sendable {
 }
 
 final class Preferences {
-  static let refreshIntervalKey = "sysbar.refreshIntervalSeconds"
+  static let refreshIntervalKey = "minimon.refreshIntervalSeconds"
   static let allowedIntervals: [Double] = [0.5, 1, 2, 5]
   static let defaultInterval: Double = 1
 
-  static let showCPUKey = "sysbar.show.cpu"
-  static let showGPUKey = "sysbar.show.gpu"
-  static let showRAMKey = "sysbar.show.ram"
+  static let showCPUKey = "minimon.show.cpu"
+  static let showGPUKey = "minimon.show.gpu"
+  static let showRAMKey = "minimon.show.ram"
+
+  /// Settings domain of releases shipped under the previous name (bundle id
+  /// `com.ihororlovskyi.sysbar`), read once to carry the user's choices over.
+  static let legacyDomain = "com.ihororlovskyi.sysbar"
+  static let legacyMigrationDoneKey = "minimon.legacySettingsMigrated"
+  static let legacyKeyMap: [(old: String, new: String)] = [
+    ("sysbar.refreshIntervalSeconds", refreshIntervalKey),
+    ("sysbar.show.cpu", showCPUKey),
+    ("sysbar.show.gpu", showGPUKey),
+    ("sysbar.show.ram", showRAMKey),
+  ]
 
   private let defaults: UserDefaults
   private let intervalSubject: CurrentValueSubject<Double, Never>
   private let visibilitySubject: CurrentValueSubject<MetricVisibility, Never>
 
-  init(defaults: UserDefaults = .standard) {
+  init(defaults: UserDefaults = .standard, legacyDefaults: UserDefaults? = nil) {
     self.defaults = defaults
+    Self.migrateLegacySettings(from: legacyDefaults, to: defaults)
 
     let initialInterval = Self.loadInterval(defaults: defaults)
     self.intervalSubject = CurrentValueSubject(initialInterval)
@@ -82,6 +94,18 @@ final class Preferences {
 
   enum Metric {
     case cpu, gpu, ram
+  }
+
+  /// Copies settings saved under the previous name into `defaults` once.
+  /// Keys already present in `defaults` win; the legacy domain is left untouched.
+  static func migrateLegacySettings(from legacy: UserDefaults?, to defaults: UserDefaults) {
+    guard let legacy, !defaults.bool(forKey: legacyMigrationDoneKey) else { return }
+    for (old, new) in legacyKeyMap where defaults.object(forKey: new) == nil {
+      if let value = legacy.object(forKey: old) {
+        defaults.set(value, forKey: new)
+      }
+    }
+    defaults.set(true, forKey: legacyMigrationDoneKey)
   }
 
   private static func isAllowed(_ value: Double) -> Bool {

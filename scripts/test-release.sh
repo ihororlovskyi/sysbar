@@ -12,9 +12,9 @@ set -euo pipefail
 
 VERSION="${1:?usage: $0 <version>   # e.g. 0.1.3}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP_NAME="sysbar.app"
+APP_NAME="minimon.app"
 APP_PATH="/Applications/${APP_NAME}"
-ZIP="${ROOT}/build/sysbar-${VERSION}.zip"
+ZIP="${ROOT}/build/minimon-${VERSION}.zip"
 UNZIP_DIR="${ROOT}/build/unzip"
 LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
@@ -22,14 +22,16 @@ echo "→ Building release ${VERSION}"
 rm -rf "${ROOT}/build"
 "${ROOT}/scripts/build-release.sh" "${VERSION}"
 
-echo "→ Stopping running sysbar"
+echo "→ Stopping running minimon"
+pkill -x minimon || true
 pkill -x sysbar || true
 pkill -x Chipbar || true
 
 echo "→ Uninstalling previous app installs (cask + /Applications)"
+brew uninstall --cask minimon 2>/dev/null || true
 brew uninstall --cask sysbar 2>/dev/null || true
 brew uninstall --cask chipbar 2>/dev/null || true
-rm -rf /Applications/sysbar.app /Applications/Chipbar.app
+rm -rf /Applications/minimon.app /Applications/sysbar.app /Applications/Chipbar.app
 
 echo "→ Clearing macOS icon cache (sudo)"
 sudo rm -rf /Library/Caches/com.apple.iconservices.store
@@ -51,7 +53,7 @@ open "${APP_PATH}"
 echo
 echo "✓ Done."
 echo "  Verify visually:"
-echo "    - Finder: open /Applications  (icon should be sysbar.app)"
-echo "    - menu-bar item: click the icon, confirm 'About sysbar' opens the system panel"
+echo "    - Finder: open /Applications  (icon should be minimon.app)"
+echo "    - menu-bar item: click the icon, confirm 'About minimon' opens the system panel"
 echo "    - About panel: version, release date, clickable GitHub row, copyright"
-echo "    - Quit row: 'Quit sysbar'"
+echo "    - Quit row: 'Quit minimon'"

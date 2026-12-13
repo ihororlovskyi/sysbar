@@ -1,4 +1,4 @@
-name: sysbar
+name: minimon
 
 options:
   deploymentTarget:
@@ -7,21 +7,21 @@ options:
   developmentLanguage: en
 
 targets:
-  sysbar:
+  minimon:
     type: application
     platform: macOS
     sources:
-      - Sources/sysbar
+      - Sources/minimon
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.ihororlovskyi.sysbar
+        PRODUCT_BUNDLE_IDENTIFIER: com.ihororlovskyi.minimon
         MARKETING_VERSION: "0.2.0"
         CURRENT_PROJECT_VERSION: "0.2.0"
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         ARCHS: arm64
         "EXCLUDED_ARCHS[sdk=*]": x86_64
         SWIFT_VERSION: "5.0"
-        INFOPLIST_FILE: Sources/sysbar/App/Info.plist
+        INFOPLIST_FILE: Sources/minimon/App/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
@@ -35,13 +35,13 @@ targets:
         release:
           ONLY_ACTIVE_ARCH: "NO"
 
-  sysbarTests:
+  minimonTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - Tests/sysbarTests
+      - Tests/minimonTests
     dependencies:
-      - target: sysbar
+      - target: minimon
     settings:
       base:
         MACOSX_DEPLOYMENT_TARGET: "14.0"
@@ -55,10 +55,10 @@ targets:
         GENERATE_INFOPLIST_FILE: "YES"
 
 schemes:
-  sysbar:
+  minimon:
     build:
       targets:
-        sysbar: all
+        minimon: all
     test:
       targets:
-        - sysbarTests
+        - minimonTests

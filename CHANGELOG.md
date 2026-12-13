@@ -7,7 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_No unreleased changes._
+### Changed
+
+- Renamed from `sysbar` to `minimon`: app name, bundle, Xcode project, target, scheme, folders, scripts, CI artifacts, and the Homebrew cask. The release bundle is `minimon.app`, the release zip is `minimon-<version>.zip`, the GitHub release title is `minimon <tag>`, and the cask is `minimon`. Menu items read `About minimon` and `Quit minimon`.
+- `CFBundleIdentifier` is now `com.ihororlovskyi.minimon` (was `com.ihororlovskyi.sysbar`), and `UserDefaults` keys moved from `sysbar.*` to `minimon.*`. Unlike the previous rename, settings are migrated: on first launch the app copies metric visibility and the refresh interval from the old `com.ihororlovskyi.sysbar` domain once, unless the new domain already has its own values. The old domain is left untouched.
+- The release-date `Info.plist` key is now `MinimonReleaseDate` (was `SysbarReleaseDate`), and the snapshot re-record switch is `MINIMON_SNAPSHOT_RECORD=1` (was `SYSBAR_SNAPSHOT_RECORD`).
+- GitHub repository renamed `ihororlovskyi/sysbar` → `ihororlovskyi/minimon`. The `About` panel link and the changelog links point at the new slug; GitHub still serves the old URL via redirect.
+- Upgrading: `brew upgrade` moves Homebrew installs from the `sysbar` cask to `minimon`. Manual installs need the old `sysbar.app` dragged to Trash. Launch at Login registered by `sysbar.app` does not carry over: turn it on again in `minimon`. Because the build is ad-hoc signed, the first launch of `minimon.app` again needs right-click → `Open`.
 
 ## [0.2.0] — 2026-07-27
 
@@ -91,8 +97,8 @@ Initial release.
 - `scripts/update-cask.sh` — bumps `version` / `sha256` in the tap cask.
 - Homebrew tap at [`ihororlovskyi/homebrew-tap`](https://github.com/ihororlovskyi/homebrew-tap), installable via `brew install --cask chipbar`.
 
-[Unreleased]: https://github.com/ihororlovskyi/sysbar/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/ihororlovskyi/sysbar/compare/v0.1.3...v0.2.0
+[Unreleased]: https://github.com/ihororlovskyi/minimon/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/ihororlovskyi/minimon/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/ihororlovskyi/chipbar/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/ihororlovskyi/chipbar/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/ihororlovskyi/chipbar/compare/v0.1.0...v0.1.1

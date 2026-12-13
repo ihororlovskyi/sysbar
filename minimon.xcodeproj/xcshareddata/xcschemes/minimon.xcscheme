@@ -15,10 +15,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7FF7AF7887D5CA4115A9DE83"
-               BuildableName = "sysbar.app"
-               BlueprintName = "sysbar"
-               ReferencedContainer = "container:sysbar.xcodeproj">
+               BlueprintIdentifier = "8304803114E754D36D728592"
+               BuildableName = "minimon.app"
+               BlueprintName = "minimon"
+               ReferencedContainer = "container:minimon.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -32,10 +32,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7FF7AF7887D5CA4115A9DE83"
-            BuildableName = "sysbar.app"
-            BlueprintName = "sysbar"
-            ReferencedContainer = "container:sysbar.xcodeproj">
+            BlueprintIdentifier = "8304803114E754D36D728592"
+            BuildableName = "minimon.app"
+            BlueprintName = "minimon"
+            ReferencedContainer = "container:minimon.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -44,10 +44,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A90D0549470835689CE36624"
-               BuildableName = "sysbarTests.xctest"
-               BlueprintName = "sysbarTests"
-               ReferencedContainer = "container:sysbar.xcodeproj">
+               BlueprintIdentifier = "7858E9F73F8B1404BE1D2F19"
+               BuildableName = "minimonTests.xctest"
+               BlueprintName = "minimonTests"
+               ReferencedContainer = "container:minimon.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -68,10 +68,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7FF7AF7887D5CA4115A9DE83"
-            BuildableName = "sysbar.app"
-            BlueprintName = "sysbar"
-            ReferencedContainer = "container:sysbar.xcodeproj">
+            BlueprintIdentifier = "8304803114E754D36D728592"
+            BuildableName = "minimon.app"
+            BlueprintName = "minimon"
+            ReferencedContainer = "container:minimon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -85,10 +85,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7FF7AF7887D5CA4115A9DE83"
-            BuildableName = "sysbar.app"
-            BlueprintName = "sysbar"
-            ReferencedContainer = "container:sysbar.xcodeproj">
+            BlueprintIdentifier = "8304803114E754D36D728592"
+            BuildableName = "minimon.app"
+            BlueprintName = "minimon"
+            ReferencedContainer = "container:minimon.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -1,6 +1,6 @@
 import AppKit
 import XCTest
-@testable import sysbar
+@testable import minimon
 
 final class AboutInfoTests: XCTestCase {
   private let fallback = Date(timeIntervalSince1970: 0)
@@ -39,7 +39,7 @@ final class AboutInfoTests: XCTestCase {
   }
 
   func test_creditsContainsClickableRepositoryLink() {
-    let url = URL(string: "https://github.com/ihororlovskyi/sysbar")!
+    let url = URL(string: "https://github.com/ihororlovskyi/minimon")!
     let credits = AboutInfo.credits(dateText: "26 Jul 26", repositoryURL: url)
 
     XCTAssertTrue(credits.string.contains("26 Jul 26"))
