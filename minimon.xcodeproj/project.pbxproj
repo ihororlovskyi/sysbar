@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		11A25CCBD3F7C3ABAF6F9B0E /* all-50-75-100.png in Resources */ = {isa = PBXBuildFile; fileRef = FC885EC861FA25B453B025F0 /* all-50-75-100.png */; };
 		23992CCD656526499DD2F75D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E81F0450C41260F640E17C /* main.swift */; };
+		2547B061B216D323019ED125 /* MetricHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69C95122EAA432E9854839D4 /* MetricHistory.swift */; };
 		28C93C21B3DC26487290B603 /* cpu-gpu-5-25.png in Resources */ = {isa = PBXBuildFile; fileRef = 66DA6DED7DEFA7BE20C15FE4 /* cpu-gpu-5-25.png */; };
+		38EEF29158E581B71C8A14E7 /* ProcessSamplerCostTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DC032CF834608E9709DE63 /* ProcessSamplerCostTests.swift */; };
 		3AE01EF986D5ED83372FF8F7 /* GPUReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */; };
 		3B69C20F0D9908CC3FE9C890 /* GPUReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8972E4797031BE2CED7E0013 /* GPUReader.swift */; };
 		45332C48A6C3330F9BC6A69A /* StatusBarViewSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E301A38FF27D2DBD47BCB26B /* StatusBarViewSnapshotTests.swift */; };
@@ -20,20 +22,26 @@
 		79E947D7BF1EF1ECBC8B7F50 /* all-zero.png in Resources */ = {isa = PBXBuildFile; fileRef = 054FD5C3D288F443D5E54EAC /* all-zero.png */; };
 		7B12B0FFDD53589724452314 /* PreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B174823E4A191630424596CB /* PreferencesTests.swift */; };
 		7B3BFF52B722D7DB1B755EDF /* SnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141D62B295776160EC90A63F /* SnapshotTests.swift */; };
+		7D5702EE5719A1EF877B4F78 /* ChartPrototypeRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F55EC118E659D7E4DE85EFA /* ChartPrototypeRenderTests.swift */; };
 		87C690F44F713DBE9F8ADCC9 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24192A481C523F46FBF295FE /* StatusBarController.swift */; };
 		8D94426D425F81EE296629DB /* CPUReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC0AAFA025D13963F8F42444 /* CPUReaderTests.swift */; };
+		935E3B0F62114CC29F3FC043 /* ProcessHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 412AB5E51EDFE8607A202341 /* ProcessHistory.swift */; };
 		9412B6626757A4782C833CEA /* AboutInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD583E18929EB700EDD3DF04 /* AboutInfo.swift */; };
 		957DE10CF071496AD5D71B87 /* SnapshotHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = E594B703C76200BE04D7F8D5 /* SnapshotHelpers.swift */; };
 		95ADD653FEDFFA95BC0E037B /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18B193DAAA28C240CE5DC391 /* Preferences.swift */; };
+		97FD98C161FC89F29424D39A /* ChartPrototypeViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8E4E9E5378420E511D039A /* ChartPrototypeViews.swift */; };
 		9B28C8DCC2906F3E9DAB6E88 /* CPUReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3B67EDA7ECB7CD31F0078F /* CPUReader.swift */; };
 		A2E7872C9355A7266F1E3EBC /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = EF646DF43E2F607958850D7B /* AppIcon.icns */; };
 		B3EC729513BDBC5545D4272C /* AboutInfoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 930840524E870280382063F8 /* AboutInfoTests.swift */; };
 		B47B266A6D79EAEE90DCB579 /* RAMReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE75C0534A41243CC436412 /* RAMReader.swift */; };
+		B6971F0F58532D359DD63CDE /* ChartPrototypeVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A60A6599237C3F0DD77421D /* ChartPrototypeVariant.swift */; };
 		B7406A2BF6C8B354298F85B5 /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F26494670C6EB25B03DEA9 /* StatusBarView.swift */; };
 		B7C9E8406FD5E8AC5832E864 /* RAMReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD78ADA6BC4D5B3BBF8D5260 /* RAMReaderTests.swift */; };
 		D5AD5A1343AF4D7CC83E24A2 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83205B0BDB869EE57087423 /* LoginItem.swift */; };
 		D93EABDFE1977AC858A9FBBB /* cpu-only-50.png in Resources */ = {isa = PBXBuildFile; fileRef = 15B197B37B0522A9F89C4A5C /* cpu-only-50.png */; };
+		F268568FC537192B2CFF27BD /* MetricHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D34CF2BCDD23BA630E64CB5B /* MetricHistoryTests.swift */; };
 		F9BF53D79D27F07B736ACA96 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */; };
+		F9F4790F86994B3638D7BFA7 /* ProcessHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 546B0AD67EEB9FABF020D863 /* ProcessHistoryTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,16 +56,22 @@
 
 /* Begin PBXFileReference section */
 		054FD5C3D288F443D5E54EAC /* all-zero.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "all-zero.png"; sourceTree = "<group>"; };
+		0A60A6599237C3F0DD77421D /* ChartPrototypeVariant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartPrototypeVariant.swift; sourceTree = "<group>"; };
 		141D62B295776160EC90A63F /* SnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTests.swift; sourceTree = "<group>"; };
 		15B197B37B0522A9F89C4A5C /* cpu-only-50.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cpu-only-50.png"; sourceTree = "<group>"; };
 		18B193DAAA28C240CE5DC391 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		1F8E4E9E5378420E511D039A /* ChartPrototypeViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartPrototypeViews.swift; sourceTree = "<group>"; };
 		24192A481C523F46FBF295FE /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		31D8340DD5AA5F068FD753BB /* MetricsSamplerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsSamplerTests.swift; sourceTree = "<group>"; };
 		3AC04BAF9644A8F92910F162 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPUReaderTests.swift; sourceTree = "<group>"; };
+		412AB5E51EDFE8607A202341 /* ProcessHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessHistory.swift; sourceTree = "<group>"; };
 		46E81F0450C41260F640E17C /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		546B0AD67EEB9FABF020D863 /* ProcessHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessHistoryTests.swift; sourceTree = "<group>"; };
 		5C3B67EDA7ECB7CD31F0078F /* CPUReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUReader.swift; sourceTree = "<group>"; };
 		66DA6DED7DEFA7BE20C15FE4 /* cpu-gpu-5-25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cpu-gpu-5-25.png"; sourceTree = "<group>"; };
+		69C95122EAA432E9854839D4 /* MetricHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricHistory.swift; sourceTree = "<group>"; };
+		6F55EC118E659D7E4DE85EFA /* ChartPrototypeRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartPrototypeRenderTests.swift; sourceTree = "<group>"; };
 		7AE75C0534A41243CC436412 /* RAMReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAMReader.swift; sourceTree = "<group>"; };
 		81BE6AAEE70B69B007095342 /* gpu-only-25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gpu-only-25.png"; sourceTree = "<group>"; };
 		874A2A4F8D08EFADFE39E774 /* MetricsSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsSampler.swift; sourceTree = "<group>"; };
@@ -68,10 +82,12 @@
 		BD583E18929EB700EDD3DF04 /* AboutInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutInfo.swift; sourceTree = "<group>"; };
 		C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
 		C83205B0BDB869EE57087423 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		D34CF2BCDD23BA630E64CB5B /* MetricHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricHistoryTests.swift; sourceTree = "<group>"; };
 		DC0AAFA025D13963F8F42444 /* CPUReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUReaderTests.swift; sourceTree = "<group>"; };
 		E301A38FF27D2DBD47BCB26B /* StatusBarViewSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarViewSnapshotTests.swift; sourceTree = "<group>"; };
 		E594B703C76200BE04D7F8D5 /* SnapshotHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelpers.swift; sourceTree = "<group>"; };
 		E5DD4910DD3926320F454DEE /* minimon.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = minimon.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E6DC032CF834608E9709DE63 /* ProcessSamplerCostTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessSamplerCostTests.swift; sourceTree = "<group>"; };
 		EED0D358E7169482983DCF13 /* minimonTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = minimonTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF646DF43E2F607958850D7B /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
 		F5AEA2B87CB1753EAA94C670 /* LoginItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemTests.swift; sourceTree = "<group>"; };
@@ -111,11 +127,15 @@
 			isa = PBXGroup;
 			children = (
 				930840524E870280382063F8 /* AboutInfoTests.swift */,
+				6F55EC118E659D7E4DE85EFA /* ChartPrototypeRenderTests.swift */,
 				DC0AAFA025D13963F8F42444 /* CPUReaderTests.swift */,
 				3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */,
 				F5AEA2B87CB1753EAA94C670 /* LoginItemTests.swift */,
+				D34CF2BCDD23BA630E64CB5B /* MetricHistoryTests.swift */,
 				31D8340DD5AA5F068FD753BB /* MetricsSamplerTests.swift */,
 				B174823E4A191630424596CB /* PreferencesTests.swift */,
+				546B0AD67EEB9FABF020D863 /* ProcessHistoryTests.swift */,
+				E6DC032CF834608E9709DE63 /* ProcessSamplerCostTests.swift */,
 				FD78ADA6BC4D5B3BBF8D5260 /* RAMReaderTests.swift */,
 				E594B703C76200BE04D7F8D5 /* SnapshotHelpers.swift */,
 				141D62B295776160EC90A63F /* SnapshotTests.swift */,
@@ -126,12 +146,22 @@
 			path = Tests/minimonTests;
 			sourceTree = "<group>";
 		};
+		94489A96910DE247EC5FB674 /* ChartPrototype */ = {
+			isa = PBXGroup;
+			children = (
+				0A60A6599237C3F0DD77421D /* ChartPrototypeVariant.swift */,
+				1F8E4E9E5378420E511D039A /* ChartPrototypeViews.swift */,
+			);
+			path = ChartPrototype;
+			sourceTree = "<group>";
+		};
 		A61B45C66F241E0AF48DF0AE /* UI */ = {
 			isa = PBXGroup;
 			children = (
 				BD583E18929EB700EDD3DF04 /* AboutInfo.swift */,
 				24192A481C523F46FBF295FE /* StatusBarController.swift */,
 				98F26494670C6EB25B03DEA9 /* StatusBarView.swift */,
+				94489A96910DE247EC5FB674 /* ChartPrototype */,
 			);
 			path = UI;
 			sourceTree = "<group>";
@@ -150,7 +180,9 @@
 			children = (
 				5C3B67EDA7ECB7CD31F0078F /* CPUReader.swift */,
 				8972E4797031BE2CED7E0013 /* GPUReader.swift */,
+				69C95122EAA432E9854839D4 /* MetricHistory.swift */,
 				874A2A4F8D08EFADFE39E774 /* MetricsSampler.swift */,
+				412AB5E51EDFE8607A202341 /* ProcessHistory.swift */,
 				7AE75C0534A41243CC436412 /* RAMReader.swift */,
 				C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */,
 			);
@@ -298,10 +330,14 @@
 			files = (
 				B3EC729513BDBC5545D4272C /* AboutInfoTests.swift in Sources */,
 				8D94426D425F81EE296629DB /* CPUReaderTests.swift in Sources */,
+				7D5702EE5719A1EF877B4F78 /* ChartPrototypeRenderTests.swift in Sources */,
 				3AE01EF986D5ED83372FF8F7 /* GPUReaderTests.swift in Sources */,
 				57D63B449B0CBE2AC92783AF /* LoginItemTests.swift in Sources */,
+				F268568FC537192B2CFF27BD /* MetricHistoryTests.swift in Sources */,
 				46DB0742CB39A3F23C531E9B /* MetricsSamplerTests.swift in Sources */,
 				7B12B0FFDD53589724452314 /* PreferencesTests.swift in Sources */,
+				F9F4790F86994B3638D7BFA7 /* ProcessHistoryTests.swift in Sources */,
+				38EEF29158E581B71C8A14E7 /* ProcessSamplerCostTests.swift in Sources */,
 				B7C9E8406FD5E8AC5832E864 /* RAMReaderTests.swift in Sources */,
 				957DE10CF071496AD5D71B87 /* SnapshotHelpers.swift in Sources */,
 				7B3BFF52B722D7DB1B755EDF /* SnapshotTests.swift in Sources */,
@@ -315,10 +351,14 @@
 			files = (
 				9412B6626757A4782C833CEA /* AboutInfo.swift in Sources */,
 				9B28C8DCC2906F3E9DAB6E88 /* CPUReader.swift in Sources */,
+				B6971F0F58532D359DD63CDE /* ChartPrototypeVariant.swift in Sources */,
+				97FD98C161FC89F29424D39A /* ChartPrototypeViews.swift in Sources */,
 				3B69C20F0D9908CC3FE9C890 /* GPUReader.swift in Sources */,
 				D5AD5A1343AF4D7CC83E24A2 /* LoginItem.swift in Sources */,
+				2547B061B216D323019ED125 /* MetricHistory.swift in Sources */,
 				609D51643097EA7C1AA1C9CA /* MetricsSampler.swift in Sources */,
 				95ADD653FEDFFA95BC0E037B /* Preferences.swift in Sources */,
+				935E3B0F62114CC29F3FC043 /* ProcessHistory.swift in Sources */,
 				B47B266A6D79EAEE90DCB579 /* RAMReader.swift in Sources */,
 				F9BF53D79D27F07B736ACA96 /* Snapshot.swift in Sources */,
 				87C690F44F713DBE9F8ADCC9 /* StatusBarController.swift in Sources */,

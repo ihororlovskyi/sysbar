@@ -19,8 +19,28 @@ final class StatusBarController: NSObject {
   private let loginItem = LoginItem()
   private let preferences: Preferences
 
-  init(preferences: Preferences) {
+  // PROTOTYPE (charts): dropdown chart items and the variant switch.
+  static let processRowCount = 8
+  static let processChartScale = ProcessChartScale.oneCore
+  private(set) var chartVariant: ChartPrototypeVariant
+  var onChartVariantChange: ((ChartPrototypeVariant) -> Void)?
+  private let metricChartViews = ["CPU", "GPU", "RAM"].map { MetricChartView(title: $0) }
+  private lazy var metricChartItems: [NSMenuItem] = metricChartViews.map(Self.viewItem)
+  private let processHeaderItem = StatusBarController.viewItem(ProcessHeaderView())
+  private let processRowViews = (0..<StatusBarController.processRowCount).map { _ in ProcessRowView() }
+  private lazy var processRowItems: [NSMenuItem] = processRowViews.map(Self.viewItem)
+  private let chartSeparator = NSMenuItem.separator()
+  private var shownProcessCount = 0
+  private lazy var variantItems: [NSMenuItem] = ChartPrototypeVariant.allCases.map { variant in
+    let item = NSMenuItem(title: variant.menuTitle, action: #selector(selectChartVariant(_:)), keyEquivalent: "")
+    item.target = self
+    item.representedObject = variant.rawValue
+    return item
+  }
+
+  init(preferences: Preferences, chartVariant: ChartPrototypeVariant = .metrics) {
     self.preferences = preferences
+    self.chartVariant = chartVariant
     let initialWidth = StatusBarView.width(for: preferences.metricVisibility)
     self.statusItem = NSStatusBar.system.statusItem(withLength: initialWidth)
     self.view = StatusBarView(frame: NSRect(x: 0, y: 0, width: initialWidth, height: NSStatusBar.system.thickness))
@@ -32,8 +52,10 @@ final class StatusBarController: NSObject {
     view.autoresizingMask = [.width, .height]
     view.update(visibility: preferences.metricVisibility)
 
+    buildChartPrototypeItems()
     buildMenu()
     statusItem.menu = menu
+    applyChartVariant()
     menu.delegate = self
     refreshIntervalChecks()
     refreshVisibilityChecks()
@@ -87,6 +109,57 @@ final class StatusBarController: NSObject {
     }
   }
 
+  /// Feeds variant A. `history` is oldest first.
+  func update(history: MetricHistorySet, windowSeconds: Int) {
+    metricChartViews[0].update(values: history.cpu.snapshot(), windowSeconds: windowSeconds)
+    metricChartViews[1].update(values: history.gpu.snapshot(), windowSeconds: windowSeconds)
+    metricChartViews[2].update(values: history.ram.snapshot(), windowSeconds: windowSeconds)
+  }
+
+  /// Feeds variant B with the busiest processes, busiest first.
+  func update(processes: [ProcessRow]) {
+    shownProcessCount = min(processes.count, processRowViews.count)
+    let scale = Self.processChartScale.maxValue(for: processes)
+    for (index, view) in processRowViews.enumerated() {
+      let row = index < processes.count ? processes[index] : nil
+      view.update(row: row, scaleMax: scale)
+      processRowItems[index].isHidden = chartVariant != .processes || row == nil
+    }
+  }
+
+  private static func viewItem(_ view: NSView) -> NSMenuItem {
+    let item = NSMenuItem()
+    item.view = view
+    return item
+  }
+
+  private func buildChartPrototypeItems() {
+    metricChartItems.forEach(menu.addItem)
+    menu.addItem(processHeaderItem)
+    processRowItems.forEach(menu.addItem)
+    menu.addItem(chartSeparator)
+  }
+
+  private func applyChartVariant() {
+    metricChartItems.forEach { $0.isHidden = chartVariant != .metrics }
+    processHeaderItem.isHidden = chartVariant != .processes
+    for (index, item) in processRowItems.enumerated() {
+      item.isHidden = chartVariant != .processes || index >= shownProcessCount
+    }
+    chartSeparator.isHidden = chartVariant == .off
+    for item in variantItems {
+      item.state = item.representedObject as? String == chartVariant.rawValue ? .on : .off
+    }
+  }
+
+  @objc private func selectChartVariant(_ sender: NSMenuItem) {
+    guard let raw = sender.representedObject as? String,
+          let variant = ChartPrototypeVariant(rawValue: raw) else { return }
+    chartVariant = variant
+    applyChartVariant()
+    onChartVariantChange?(variant)
+  }
+
   private func buildMenu() {
     cpuItem.target = self
     cpuItem.action = #selector(toggleCPU)
@@ -116,6 +189,12 @@ final class StatusBarController: NSObject {
     submenu.addItem(fiveSecondsItem)
     intervalParent.submenu = submenu
     menu.addItem(intervalParent)
+
+    let prototypeParent = NSMenuItem(title: "Chart Prototype", action: nil, keyEquivalent: "")
+    let prototypeMenu = NSMenu(title: "Chart Prototype")
+    variantItems.forEach(prototypeMenu.addItem)
+    prototypeParent.submenu = prototypeMenu
+    menu.addItem(prototypeParent)
 
     loginItemMenuItem.target = self
     loginItemMenuItem.action = #selector(toggleLaunchAtLogin)

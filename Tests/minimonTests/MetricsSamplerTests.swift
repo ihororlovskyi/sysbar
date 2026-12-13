@@ -41,6 +41,75 @@ final class MetricsSamplerTests: XCTestCase {
     task.cancel()
     XCTAssertLessThan(elapsed, 1.5)
   }
+
+  func test_recordsHistoryOfPublishedSnapshots() async throws {
+    let cpu = ScriptedReader(values: [0.10, 0.20, 0.30])
+    let gpu = MockGPUReader(samples: { 0.50 })
+    let ram = ScriptedReader(values: [0.60, 0.70, 0.80])
+    let sampler = MetricsSampler(cpu: cpu, gpu: gpu, ram: ram, initialInterval: 0.5)
+    let task = Task { try await sampler.start() }
+
+    for await _ in sampler.snapshots.prefix(3) {}
+    task.cancel()
+    await sampler.stop()
+
+    let history = await sampler.historySnapshot()
+    XCTAssertEqual(history.capacity, 120)
+    XCTAssertEqual(Array(history.cpu.snapshot().suffix(3)), [0.10, 0.20, 0.30])
+    XCTAssertEqual(Array(history.ram.snapshot().suffix(3)), [0.60, 0.70, 0.80])
+    XCTAssertEqual(history.gpu.valueCount, 3)
+  }
+
+  func test_setIntervalResizesHistoryToKeepAMinute() async {
+    let sampler = MetricsSampler(
+      cpu: MockReader(value: 0), gpu: MockGPUReader(samples: { 0 }), ram: MockReader(value: 0),
+      initialInterval: 1
+    )
+    var capacity = await sampler.historySnapshot().capacity
+    XCTAssertEqual(capacity, 60)
+    await sampler.setInterval(5)
+    capacity = await sampler.historySnapshot().capacity
+    XCTAssertEqual(capacity, 12)
+  }
+
+  func test_processTrackingIsOffUntilEnabled() async throws {
+    let reader = CountingProcessReader()
+    let sampler = MetricsSampler(
+      cpu: MockReader(value: 0), gpu: MockGPUReader(samples: { 0 }), ram: MockReader(value: 0),
+      initialInterval: 0.5, processReader: reader
+    )
+    let task = Task { try await sampler.start() }
+    var iterator = sampler.snapshots.makeAsyncIterator()
+    _ = await iterator.next()
+    XCTAssertEqual(reader.reads, 0)
+
+    await sampler.setProcessTracking(true)
+    // Two reads are needed for a delta; the third snapshot is yielded only
+    // after the reads that follow the first two.
+    _ = await iterator.next()
+    _ = await iterator.next()
+    _ = await iterator.next()
+    task.cancel()
+    await sampler.stop()
+
+    XCTAssertGreaterThanOrEqual(reader.reads, 2)
+    let rows = await sampler.topProcesses(limit: 5)
+    XCTAssertEqual(rows.first?.name, "busy")
+  }
+}
+
+/// Reports one process that burns 0.5 s of CPU per read.
+final class CountingProcessReader: ProcessCPUReading, @unchecked Sendable {
+  private let lock = NSLock()
+  private var count = 0
+  var reads: Int { lock.withLock { count } }
+  func read() -> [ProcessCPUTime] {
+    let n = lock.withLock { () -> Int in
+      count += 1
+      return count
+    }
+    return [ProcessCPUTime(pid: 42, name: "busy", cpuNanoseconds: UInt64(n) * 500_000_000)]
+  }
 }
 
 // Test doubles.
