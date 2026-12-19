@@ -10,7 +10,9 @@ enum SnapshotHelpers {
   static func render(visibility: MetricVisibility, snapshot: Snapshot) -> NSBitmapImageRep {
     let width = StatusBarView.width(for: visibility)
     let view = StatusBarView(frame: NSRect(x: 0, y: 0, width: width, height: height))
-    view.appearance = NSAppearance(named: .aqua)
+    // Manual offscreen drawing must resolve dynamic colors in the reference appearance.
+    let appearance = NSAppearance(named: .darkAqua)!
+    view.appearance = appearance
     view.update(visibility: visibility)
     view.update(with: snapshot)
 
@@ -32,7 +34,9 @@ enum SnapshotHelpers {
 
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
-    view.draw(view.bounds)
+    appearance.performAsCurrentDrawingAppearance {
+      view.draw(view.bounds)
+    }
     NSGraphicsContext.restoreGraphicsState()
 
     return bitmap
