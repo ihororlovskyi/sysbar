@@ -37,7 +37,7 @@ Click the CPU, GPU or RAM row to toggle its menu bar indicator. The rows and gra
 
 Open **Dock Icon** in the menu bar and enable **Show in Dock**. Choose **CPU**, **GPU** or **RAM** to display one graph or gauge. The Dock icon has no text. Read the exact percentage in the menu. A gray slashed circle indicates a missing current CPU or RAM reading, or a GPU history with no available samples. The Dock follows the refresh interval even when its metric is hidden in the menu bar.
 
-CPU uses a filled graph and GPU uses a square grid of blue cells. Both show the last 80 seconds of five-second peaks. At small sizes, the grid can combine adjacent peaks. A single bottom cell represents idle or low GPU usage. An empty column means no readings in that interval. The RAM gauge turns yellow for Warning and red for Critical based on macOS memory pressure.
+CPU uses a filled graph and GPU uses a square grid of blue cells. Both show the last 80 seconds of five-second peaks. When macOS supplies a drawing surface narrower than 31 pixels, Minimon combines adjacent peaks. The Dock can also scale a larger rendered icon down after drawing. A single bottom cell represents idle or low GPU usage. An empty column means no readings in that interval. The RAM gauge turns yellow for Warning and red for Critical based on macOS memory pressure.
 
 The Dock icon starts off. Minimon remembers both the switch and the selected metric across launches.
 

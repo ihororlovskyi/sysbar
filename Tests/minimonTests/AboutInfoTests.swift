@@ -33,6 +33,12 @@ final class AboutInfoTests: XCTestCase {
     let stamped = controller.makeAboutItem(info: info, locale: english)
     XCTAssertEqual(stamped.submenu?.items.map(\.title), ["Minimon v" + version, "Built July 26, 2026", "GitHub"])
     XCTAssertEqual(stamped.accessibilityLabel(), "About Minimon v" + version + ", Built July 26, 2026")
+
+    let localized = controller.makeAboutItem(info: info, locale: ukrainian)
+    let date = try XCTUnwrap(AboutInfo.dateLine(info: info, locale: ukrainian))
+    XCTAssertEqual(localized.title, "Про Minimon")
+    XCTAssertEqual(localized.submenu?.items.map(\.title), ["Minimon v" + version, date, "GitHub"])
+    XCTAssertEqual(localized.accessibilityLabel(), "Про Minimon v" + version + ", " + date)
   }
 
   func testPreferredLanguageChoosesSupportedMenuLocale() {
