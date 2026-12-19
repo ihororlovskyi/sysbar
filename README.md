@@ -4,6 +4,24 @@
 
 Minimon shows CPU, GPU and RAM usage in the menu bar on Apple Silicon Macs running macOS 14 or later.
 
+## Install Minimon
+
+```sh
+brew tap ihororlovskyi/tap
+brew trust --cask ihororlovskyi/tap/minimon
+brew install --cask ihororlovskyi/tap/minimon
+```
+
+You can also download the ZIP from [GitHub Releases](https://github.com/ihororlovskyi/minimon/releases/latest), extract it, and move `minimon.app` to Applications. For manual downloads, verify the ZIP's SHA-256 against the release page before opening it.
+
+Minimon is ad hoc signed and is not notarized. If macOS blocks the first launch, follow [Apple's instructions](https://support.apple.com/guide/mac-help/mh40616/mac) and approve it only if you trust the download.
+
+### Moving from SysBar
+
+Quit SysBar before launching Minimon. Minimon copies its refresh interval and visibility settings once, preserving any Minimon settings you already have. If you used Launch at Login, turn it off in SysBar and enable it in Minimon.
+
+Homebrew now uses the `minimon` cask name. Run `brew update` if your tap still lists `sysbar`.
+
 ## Read the charts
 
 Open the menu for the last five minutes of system-wide CPU, GPU and RAM usage. Each segment shows the highest sample in five seconds, with the newest on the right. The text shows the latest reading. Unfilled segments indicate missing samples, including time before launch. History stays in memory.
@@ -22,17 +40,5 @@ Open **Dock Icon** in the menu bar and enable **Show in Dock**. Choose **CPU**, 
 CPU uses a filled graph and GPU uses blue vertical bars. Both show the last 80 seconds of five-second peaks. The RAM gauge turns yellow for Warning and red for Critical based on macOS memory pressure.
 
 The Dock icon starts off. Minimon remembers both the switch and the selected metric across launches.
-
-## Install Minimon
-
-Download [Minimon v0.0.6](https://github.com/ihororlovskyi/minimon/releases/tag/v0.0.6) for Apple Silicon Macs. Extract the ZIP and drag `minimon.app` to Applications.
-
-This build is ad hoc signed and is not notarized. Verify the ZIP's SHA-256 against the release page before opening the app. If macOS blocks the first launch and you trust the download, follow [Apple's instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/mh40616/mac).
-
-## Existing SysBar installations
-
-GitHub Latest and the Homebrew `sysbar` cask still point to SysBar v0.2.0. Minimon starts a separate version sequence. Neither channel automatically replaces SysBar with Minimon.
-
-Quit SysBar before launching `minimon.app`. Minimon copies the SysBar refresh interval and visibility settings once, preserving any existing Minimon choices. The old settings stay intact. Disable Launch at Login in SysBar and enable it again in Minimon if needed.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
