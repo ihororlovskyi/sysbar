@@ -38,12 +38,12 @@ enum AboutInfo {
     locale.language.languageCode?.identifier == "uk" ? "Про Minimon" : "About Minimon"
   }
 
-  static func lines(info: [String: Any], locale: Locale) -> [String] {
+  static func lines(info: [String: Any], locale: Locale, name: String = "Minimon") -> [String] {
     let version = (info["CFBundleShortVersionString"] as? String ?? "")
       .trimmingCharacters(in: .whitespacesAndNewlines)
       .drop(while: { $0 == "v" || $0 == "V" })
-    let name = version.isEmpty ? "Minimon" : "Minimon v\(version)"
-    return [name, dateLine(info: info, locale: locale)].compactMap { $0 }
+    let heading = version.isEmpty ? name : "\(name) v\(version)"
+    return [heading, dateLine(info: info, locale: locale)].compactMap { $0 }
   }
 
   private static func parse(_ value: Any?) -> Date? {

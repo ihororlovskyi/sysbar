@@ -4,7 +4,7 @@ import XCTest
 
 final class AboutInfoTests: XCTestCase {
   @MainActor
-  func testNativeAboutSubmenuAndKeyboardActions() throws {
+  func testNativeAboutSubmenuWiringAndAccessibility() throws {
     let suite = UUID().uuidString
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
@@ -12,6 +12,7 @@ final class AboutInfoTests: XCTestCase {
     let menu = controller.menu
     let about = try XCTUnwrap(menu.item(withTitle: AboutInfo.title(locale: AboutInfo.menuLocale())))
     let version = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
+    XCTAssertTrue(about.accessibilityLabel()?.hasPrefix(about.title + " v" + version) == true)
     XCTAssertNil(about.view)
     XCTAssertTrue(about.hasSubmenu)
     XCTAssertTrue(about.isEnabled)
@@ -27,6 +28,11 @@ final class AboutInfoTests: XCTestCase {
     XCTAssertTrue(controller.responds(to: github.action))
     XCTAssertEqual(StatusBarController.repositoryURL.absoluteString, "https://github.com/ihororlovskyi/minimon")
     XCTAssertEqual(menu.item(withTitle: "Quit Minimon")?.keyEquivalent, "q")
+
+    let info = ["CFBundleShortVersionString": version, AboutInfo.buildDateKey: "2026-07-26"]
+    let stamped = controller.makeAboutItem(info: info, locale: english)
+    XCTAssertEqual(stamped.submenu?.items.map(\.title), ["Minimon v" + version, "Built July 26, 2026", "GitHub"])
+    XCTAssertEqual(stamped.accessibilityLabel(), "About Minimon v" + version + ", Built July 26, 2026")
   }
 
   func testPreferredLanguageChoosesSupportedMenuLocale() {

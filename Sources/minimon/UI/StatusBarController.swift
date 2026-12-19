@@ -187,13 +187,15 @@ final class StatusBarController: NSObject {
     menu.addItem(quit)
   }
 
-  private func makeAboutItem() -> NSMenuItem {
-    let locale = AboutInfo.menuLocale()
-    let info = Bundle.main.infoDictionary ?? [:]
+  func makeAboutItem(info: [String: Any] = Bundle.main.infoDictionary ?? [:],
+                     locale: Locale = AboutInfo.menuLocale()) -> NSMenuItem {
     let title = AboutInfo.title(locale: locale)
     let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
     let submenu = NSMenu(title: title)
     submenu.autoenablesItems = false
+    // Arrow keys skip disabled rows. Announce their contents on the parent.
+    let details = AboutInfo.lines(info: info, locale: locale, name: title)
+    item.setAccessibilityLabel(details.joined(separator: ", "))
     for line in AboutInfo.lines(info: info, locale: locale) {
       submenu.addItem(withTitle: line, action: nil, keyEquivalent: "").isEnabled = false
     }
