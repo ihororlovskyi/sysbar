@@ -1,6 +1,14 @@
 import XCTest
 @testable import minimon
 
+// Scalar fixtures for tests that do not exercise category accounting.
+extension Snapshot {
+  init(cpu: Double?, gpu: Double?, ram: Double, memory: MemorySample = MemorySample()) {
+    let usage = cpu.flatMap { $0.isFinite ? CPUUsage(total: $0, system: 0) : nil }
+    self.init(cpuUsage: usage, gpu: gpu, ram: ram, memory: memory)
+  }
+}
+
 final class SnapshotTests: XCTestCase {
   func test_zeroSnapshotHasAllZeroValues() {
     let s = Snapshot.zero

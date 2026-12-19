@@ -6,6 +6,7 @@ actor MetricsSampler {
   private let cpu: any CPUReading
   private let gpu: any GPUReading
   private let ram: any RAMReading
+  private let memory: @Sendable () -> MemorySample
   private var intervalSeconds: Double
   private let continuation: AsyncStream<Snapshot>.Continuation
   private var sleepTask: Task<Void, Never>?
@@ -14,7 +15,9 @@ actor MetricsSampler {
   /// Stream of snapshots. Single-subscriber.
   nonisolated let snapshots: AsyncStream<Snapshot>
 
-  init(cpu: any CPUReading, gpu: any GPUReading, ram: any RAMReading, initialInterval: Double) {
+  init(cpu: any CPUReading, gpu: any GPUReading, ram: any RAMReading, initialInterval: Double,
+       memory: @escaping @Sendable () -> MemorySample = { MemorySample() }) {
+    self.memory = memory
     self.cpu = cpu
     self.gpu = gpu
     self.ram = ram
@@ -27,7 +30,7 @@ actor MetricsSampler {
   func start() async throws {
     running = true
     while running {
-      let snap = Snapshot(cpu: cpu.sample(), gpu: gpu.sample(), ram: ram.sample())
+      let snap = Snapshot(cpuUsage: cpu.sample(), gpu: gpu.sample(), ram: ram.sample(), memory: memory())
       continuation.yield(snap)
       await sleepWithCancellation(seconds: intervalSeconds)
     }

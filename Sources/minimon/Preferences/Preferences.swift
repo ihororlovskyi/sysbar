@@ -92,7 +92,17 @@ final class Preferences {
     return true
   }
 
-  enum Metric {
+  var showInDock: Bool {
+    get { defaults.bool(forKey: "minimon.showInDock") }
+    set { defaults.set(newValue, forKey: "minimon.showInDock") }
+  }
+
+  var dockMetric: Metric {
+    get { defaults.string(forKey: "minimon.dockMetric").flatMap(Metric.init(rawValue:)) ?? .cpu }
+    set { defaults.set(newValue.rawValue, forKey: "minimon.dockMetric") }
+  }
+
+  enum Metric: String, CaseIterable {
     case cpu, gpu, ram
   }
 

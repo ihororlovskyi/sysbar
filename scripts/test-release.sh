@@ -6,11 +6,11 @@
 # Does NOT touch git: no commits, no tags, no pushes. Run the git/tag
 # steps manually once you are happy with what you see.
 #
-# Usage:  ./scripts/test-release.sh <version>      # e.g. 0.1.3
+# Usage:  ./scripts/test-release.sh <version>      # e.g. 0.0.6
 
 set -euo pipefail
 
-VERSION="${1:?usage: $0 <version>   # e.g. 0.1.3}"
+VERSION="${1:?usage: $0 <version>   # e.g. 0.0.6}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_NAME="minimon.app"
 APP_PATH="/Applications/${APP_NAME}"
@@ -19,7 +19,6 @@ UNZIP_DIR="${ROOT}/build/unzip"
 LSR=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
 echo "→ Building release ${VERSION}"
-rm -rf "${ROOT}/build"
 "${ROOT}/scripts/build-release.sh" "${VERSION}"
 
 echo "→ Stopping running minimon"
@@ -55,5 +54,5 @@ echo "✓ Done."
 echo "  Verify visually:"
 echo "    - Finder: open /Applications  (icon should be minimon.app)"
 echo "    - menu-bar item: click the icon, confirm 'About minimon' opens the system panel"
-echo "    - About panel: version, release date, clickable GitHub row, copyright"
+echo "    - About panel: one v-prefixed version, localized build date, clickable GitHub row, copyright"
 echo "    - Quit row: 'Quit minimon'"

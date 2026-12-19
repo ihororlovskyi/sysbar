@@ -17,7 +17,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       cpu: CPUReader(),
       gpu: GPUReader(),
       ram: RAMReader(),
-      initialInterval: preferences.refreshIntervalSeconds
+      initialInterval: preferences.refreshIntervalSeconds,
+      memory: { MemorySample.read() }
     )
     controller = StatusBarController(preferences: preferences)
 

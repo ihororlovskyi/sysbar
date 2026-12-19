@@ -7,8 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		07BCFF075E7B7C568437A488 /* LoadHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EEE466BB17716CA603B5818 /* LoadHistoryTests.swift */; };
+		0AB6E2910550B3E61E233A9D /* DockMetricView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB61E1E6EF79A2FF60897EDC /* DockMetricView.swift */; };
 		11A25CCBD3F7C3ABAF6F9B0E /* all-50-75-100.png in Resources */ = {isa = PBXBuildFile; fileRef = FC885EC861FA25B453B025F0 /* all-50-75-100.png */; };
 		23992CCD656526499DD2F75D /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E81F0450C41260F640E17C /* main.swift */; };
+		282D68C52FED6BC10AEFF3A2 /* LoadHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76AD350228801B4DEB6DB42D /* LoadHistoryView.swift */; };
 		28C93C21B3DC26487290B603 /* cpu-gpu-5-25.png in Resources */ = {isa = PBXBuildFile; fileRef = 66DA6DED7DEFA7BE20C15FE4 /* cpu-gpu-5-25.png */; };
 		3AE01EF986D5ED83372FF8F7 /* GPUReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */; };
 		3B69C20F0D9908CC3FE9C890 /* GPUReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8972E4797031BE2CED7E0013 /* GPUReader.swift */; };
@@ -32,7 +35,9 @@
 		B7406A2BF6C8B354298F85B5 /* StatusBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F26494670C6EB25B03DEA9 /* StatusBarView.swift */; };
 		B7C9E8406FD5E8AC5832E864 /* RAMReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD78ADA6BC4D5B3BBF8D5260 /* RAMReaderTests.swift */; };
 		D5AD5A1343AF4D7CC83E24A2 /* LoginItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83205B0BDB869EE57087423 /* LoginItem.swift */; };
+		D93C11EC383B916F9E339CE6 /* LoadHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A50D6A48940FC35054883D /* LoadHistory.swift */; };
 		D93EABDFE1977AC858A9FBBB /* cpu-only-50.png in Resources */ = {isa = PBXBuildFile; fileRef = 15B197B37B0522A9F89C4A5C /* cpu-only-50.png */; };
+		DE0ED60CC26D3CA3B54847BC /* DockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A50951D6029DCFE1BAFD212 /* DockTests.swift */; };
 		F9BF53D79D27F07B736ACA96 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */; };
 /* End PBXBuildFile section */
 
@@ -51,23 +56,28 @@
 		141D62B295776160EC90A63F /* SnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotTests.swift; sourceTree = "<group>"; };
 		15B197B37B0522A9F89C4A5C /* cpu-only-50.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cpu-only-50.png"; sourceTree = "<group>"; };
 		18B193DAAA28C240CE5DC391 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		1A50951D6029DCFE1BAFD212 /* DockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockTests.swift; sourceTree = "<group>"; };
 		24192A481C523F46FBF295FE /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		31D8340DD5AA5F068FD753BB /* MetricsSamplerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsSamplerTests.swift; sourceTree = "<group>"; };
 		3AC04BAF9644A8F92910F162 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPUReaderTests.swift; sourceTree = "<group>"; };
+		3EEE466BB17716CA603B5818 /* LoadHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadHistoryTests.swift; sourceTree = "<group>"; };
 		46E81F0450C41260F640E17C /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		5C3B67EDA7ECB7CD31F0078F /* CPUReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUReader.swift; sourceTree = "<group>"; };
 		66DA6DED7DEFA7BE20C15FE4 /* cpu-gpu-5-25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "cpu-gpu-5-25.png"; sourceTree = "<group>"; };
+		76AD350228801B4DEB6DB42D /* LoadHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadHistoryView.swift; sourceTree = "<group>"; };
 		7AE75C0534A41243CC436412 /* RAMReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RAMReader.swift; sourceTree = "<group>"; };
 		81BE6AAEE70B69B007095342 /* gpu-only-25.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "gpu-only-25.png"; sourceTree = "<group>"; };
 		874A2A4F8D08EFADFE39E774 /* MetricsSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricsSampler.swift; sourceTree = "<group>"; };
 		8972E4797031BE2CED7E0013 /* GPUReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPUReader.swift; sourceTree = "<group>"; };
 		930840524E870280382063F8 /* AboutInfoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutInfoTests.swift; sourceTree = "<group>"; };
 		98F26494670C6EB25B03DEA9 /* StatusBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarView.swift; sourceTree = "<group>"; };
+		AB61E1E6EF79A2FF60897EDC /* DockMetricView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockMetricView.swift; sourceTree = "<group>"; };
 		B174823E4A191630424596CB /* PreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesTests.swift; sourceTree = "<group>"; };
 		BD583E18929EB700EDD3DF04 /* AboutInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutInfo.swift; sourceTree = "<group>"; };
 		C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
 		C83205B0BDB869EE57087423 /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
+		D9A50D6A48940FC35054883D /* LoadHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadHistory.swift; sourceTree = "<group>"; };
 		DC0AAFA025D13963F8F42444 /* CPUReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CPUReaderTests.swift; sourceTree = "<group>"; };
 		E301A38FF27D2DBD47BCB26B /* StatusBarViewSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarViewSnapshotTests.swift; sourceTree = "<group>"; };
 		E594B703C76200BE04D7F8D5 /* SnapshotHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotHelpers.swift; sourceTree = "<group>"; };
@@ -112,7 +122,9 @@
 			children = (
 				930840524E870280382063F8 /* AboutInfoTests.swift */,
 				DC0AAFA025D13963F8F42444 /* CPUReaderTests.swift */,
+				1A50951D6029DCFE1BAFD212 /* DockTests.swift */,
 				3C96CA1F83904C5678C79319 /* GPUReaderTests.swift */,
+				3EEE466BB17716CA603B5818 /* LoadHistoryTests.swift */,
 				F5AEA2B87CB1753EAA94C670 /* LoginItemTests.swift */,
 				31D8340DD5AA5F068FD753BB /* MetricsSamplerTests.swift */,
 				B174823E4A191630424596CB /* PreferencesTests.swift */,
@@ -130,6 +142,8 @@
 			isa = PBXGroup;
 			children = (
 				BD583E18929EB700EDD3DF04 /* AboutInfo.swift */,
+				AB61E1E6EF79A2FF60897EDC /* DockMetricView.swift */,
+				76AD350228801B4DEB6DB42D /* LoadHistoryView.swift */,
 				24192A481C523F46FBF295FE /* StatusBarController.swift */,
 				98F26494670C6EB25B03DEA9 /* StatusBarView.swift */,
 			);
@@ -150,6 +164,7 @@
 			children = (
 				5C3B67EDA7ECB7CD31F0078F /* CPUReader.swift */,
 				8972E4797031BE2CED7E0013 /* GPUReader.swift */,
+				D9A50D6A48940FC35054883D /* LoadHistory.swift */,
 				874A2A4F8D08EFADFE39E774 /* MetricsSampler.swift */,
 				7AE75C0534A41243CC436412 /* RAMReader.swift */,
 				C7BFBB60E6C3BA8CC021F680 /* Snapshot.swift */,
@@ -298,7 +313,9 @@
 			files = (
 				B3EC729513BDBC5545D4272C /* AboutInfoTests.swift in Sources */,
 				8D94426D425F81EE296629DB /* CPUReaderTests.swift in Sources */,
+				DE0ED60CC26D3CA3B54847BC /* DockTests.swift in Sources */,
 				3AE01EF986D5ED83372FF8F7 /* GPUReaderTests.swift in Sources */,
+				07BCFF075E7B7C568437A488 /* LoadHistoryTests.swift in Sources */,
 				57D63B449B0CBE2AC92783AF /* LoginItemTests.swift in Sources */,
 				46DB0742CB39A3F23C531E9B /* MetricsSamplerTests.swift in Sources */,
 				7B12B0FFDD53589724452314 /* PreferencesTests.swift in Sources */,
@@ -315,7 +332,10 @@
 			files = (
 				9412B6626757A4782C833CEA /* AboutInfo.swift in Sources */,
 				9B28C8DCC2906F3E9DAB6E88 /* CPUReader.swift in Sources */,
+				0AB6E2910550B3E61E233A9D /* DockMetricView.swift in Sources */,
 				3B69C20F0D9908CC3FE9C890 /* GPUReader.swift in Sources */,
+				D93C11EC383B916F9E339CE6 /* LoadHistory.swift in Sources */,
+				282D68C52FED6BC10AEFF3A2 /* LoadHistoryView.swift in Sources */,
 				D5AD5A1343AF4D7CC83E24A2 /* LoginItem.swift in Sources */,
 				609D51643097EA7C1AA1C9CA /* MetricsSampler.swift in Sources */,
 				95ADD653FEDFFA95BC0E037B /* Preferences.swift in Sources */,
@@ -348,14 +368,14 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0.2.0;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
 				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/minimon/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 0.0.6;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ihororlovskyi.minimon;
 				SDKROOT = macosx;
@@ -542,14 +562,14 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 0.2.0;
+				CURRENT_PROJECT_VERSION = "$(MARKETING_VERSION)";
 				DEVELOPMENT_TEAM = "";
 				"EXCLUDED_ARCHS[sdk=*]" = x86_64;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Sources/minimon/App/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.2.0;
+				MARKETING_VERSION = 0.0.6;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = com.ihororlovskyi.minimon;
 				SDKROOT = macosx;

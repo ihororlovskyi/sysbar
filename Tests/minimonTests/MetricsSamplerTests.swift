@@ -5,7 +5,7 @@ final class MetricsSamplerTests: XCTestCase {
   func test_emitsSnapshotsAtConfiguredInterval() async throws {
     let cpu = ScriptedReader(values: [0.10, 0.20, 0.30])
     let gpu = MockGPUReader(samples: { 0.50 })
-    let ram = ScriptedReader(values: [0.60, 0.60, 0.60])
+    let ram = MockReader(value: 0.60)
     let sampler = MetricsSampler(cpu: cpu, gpu: gpu, ram: ram, initialInterval: 1)
 
     let task = Task { try await sampler.start() }
@@ -17,13 +17,13 @@ final class MetricsSamplerTests: XCTestCase {
     task.cancel()
 
     XCTAssertEqual(received.count, 2)
-    XCTAssertEqual(received[0].cpu, 0.10, accuracy: 0.0001)
-    XCTAssertEqual(received[0].gpu, 0.50, accuracy: 0.0001)
-    XCTAssertEqual(received[0].ram, 0.60, accuracy: 0.0001)
+    XCTAssertEqual(try XCTUnwrap(received[0].cpu), 0.10, accuracy: 0.0001)
+    XCTAssertEqual(try XCTUnwrap(received[0].gpu), 0.50, accuracy: 0.0001)
+    XCTAssertEqual(try XCTUnwrap(received[0].ram), 0.60, accuracy: 0.0001)
   }
 
   func test_setIntervalReschedulesQuickly() async throws {
-    let cpu = MockReader(value: 0.0)
+    let cpu = ScriptedReader(values: [0, 0])
     let gpu = MockGPUReader(samples: { 0.0 })
     let ram = MockReader(value: 0.0)
     let sampler = MetricsSampler(cpu: cpu, gpu: gpu, ram: ram, initialInterval: 2)
@@ -45,17 +45,17 @@ final class MetricsSamplerTests: XCTestCase {
 
 // Test doubles.
 
-final class ScriptedReader: CPUReading, RAMReading {
+final class ScriptedReader: CPUReading {
   private var values: [Double]
   init(values: [Double]) { self.values = values }
-  func sample() -> Double {
-    guard !values.isEmpty else { return 0.0 }
-    return values.removeFirst()
+  func sample() -> CPUUsage? {
+    guard !values.isEmpty else { return nil }
+    return CPUUsage(total: values.removeFirst(), system: 0)
   }
 }
 
-final class MockReader: CPUReading, RAMReading {
+final class MockReader: RAMReading {
   let value: Double
   init(value: Double) { self.value = value }
-  func sample() -> Double { value }
+  func sample() -> Double? { value }
 }

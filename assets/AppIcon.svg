@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Minimon</title>
+  <defs>
+    <linearGradient id="ceramic" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d4d5d8"/>
+    </linearGradient>
+    <linearGradient id="silicon" x2="0" y2="1">
+      <stop stop-color="#393a3e"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="112" width="824" height="824" rx="186" fill="#000" opacity=".15"/>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#ceramic)"/>
+  <path d="M380 203v618M512 203v618M644 203v618M203 380h618M203 512h618M203 644h618"
+        fill="none" stroke="#27282b" stroke-width="46" stroke-linecap="round"/>
+  <rect x="254" y="254" width="516" height="516" rx="88" fill="url(#silicon)"/>
+  <path d="M372 620l48-228 92 167 92-167 48 228"
+        fill="none" stroke="#fff" stroke-width="53" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
