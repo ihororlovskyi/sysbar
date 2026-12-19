@@ -96,10 +96,10 @@ final class DockMetricView: NSView {
     }
 
     let chart = tile.insetBy(dx: 10, dy: 14)
-    switch reading.metric {
-    case .cpu: drawCPU(in: chart)
-    case .gpu: break
-    case .ram: drawRAM(percent, in: chart)
+    if reading.metric == .cpu {
+      drawCPU(in: chart)
+    } else {
+      drawRAM(percent, in: chart)
     }
   }
 

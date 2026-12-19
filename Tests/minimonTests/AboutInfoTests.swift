@@ -10,7 +10,7 @@ final class AboutInfoTests: XCTestCase {
     defer { defaults.removePersistentDomain(forName: suite) }
     let controller = StatusBarController(preferences: Preferences(defaults: defaults)) { _ in }
     let menu = controller.menu
-    let about = try XCTUnwrap(menu.item(withTitle: AboutInfo.title(locale: .current)))
+    let about = try XCTUnwrap(menu.item(withTitle: AboutInfo.title(locale: AboutInfo.menuLocale())))
     let version = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
     XCTAssertNil(about.view)
     XCTAssertTrue(about.hasSubmenu)
@@ -27,6 +27,13 @@ final class AboutInfoTests: XCTestCase {
     XCTAssertTrue(controller.responds(to: github.action))
     XCTAssertEqual(StatusBarController.repositoryURL.absoluteString, "https://github.com/ihororlovskyi/minimon")
     XCTAssertEqual(menu.item(withTitle: "Quit Minimon")?.keyEquivalent, "q")
+  }
+
+  func testPreferredLanguageChoosesSupportedMenuLocale() {
+    XCTAssertEqual(AboutInfo.menuLocale(preferences: ["uk-UA", "en"]), ukrainian)
+    XCTAssertEqual(AboutInfo.menuLocale(preferences: ["de", "uk"]), ukrainian)
+    XCTAssertEqual(AboutInfo.menuLocale(preferences: ["en-GB", "uk"]), english)
+    XCTAssertEqual(AboutInfo.menuLocale(preferences: ["de"]), english)
   }
 
   func testLocalizedAboutWithoutInventedDatesOrDuplicateVersions() {

@@ -28,6 +28,12 @@ enum AboutInfo {
     return "\(label) \(formatter.string(from: date))"
   }
 
+  // Match the two supported languages independently of the app's English development region.
+  static func menuLocale(preferences: [String] = Locale.preferredLanguages) -> Locale {
+    let language = Bundle.preferredLocalizations(from: ["en", "uk"], forPreferences: preferences).first
+    return Locale(identifier: language == "uk" ? "uk_UA" : "en_US")
+  }
+
   static func title(locale: Locale) -> String {
     locale.language.languageCode?.identifier == "uk" ? "Про Minimon" : "About Minimon"
   }

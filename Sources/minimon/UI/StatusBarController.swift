@@ -188,7 +188,7 @@ final class StatusBarController: NSObject {
   }
 
   private func makeAboutItem() -> NSMenuItem {
-    let locale = Locale.current
+    let locale = AboutInfo.menuLocale()
     let info = Bundle.main.infoDictionary ?? [:]
     let title = AboutInfo.title(locale: locale)
     let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")

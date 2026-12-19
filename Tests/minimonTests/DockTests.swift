@@ -65,7 +65,11 @@ final class DockTests: XCTestCase {
         let rep = try XCTUnwrap(missing.bitmapImageRepForCachingDisplay(in: missing.bounds))
         missing.cacheDisplay(in: missing.bounds, to: rep)
         let data = try XCTUnwrap(rep.representation(using: .png, properties: [:]))
-        if metric != .gpu {
+        if metric == .gpu {
+          let center = try XCTUnwrap(rep.colorAt(x: rep.pixelsWide / 2, y: rep.pixelsHigh / 2)?.usingColorSpace(.sRGB))
+          XCTAssertGreaterThan(center.greenComponent, 0.1)
+          XCTAssertEqual(center.redComponent, center.blueComponent, accuracy: 0.05)
+        } else {
           if let placeholder { XCTAssertEqual(data, placeholder) }
           placeholder = data
         }
