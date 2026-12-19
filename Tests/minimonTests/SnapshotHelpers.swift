@@ -49,7 +49,7 @@ enum SnapshotHelpers {
   }
 
   // Compare every decoded sample, ignoring PNG compression and row padding.
-  private static func samePixels(_ actual: Data, _ reference: Data) -> Bool {
+  static func samePixels(_ actual: Data, _ reference: Data) -> Bool {
     guard let lhs = NSBitmapImageRep(data: actual), let rhs = NSBitmapImageRep(data: reference),
           lhs.pixelsWide == rhs.pixelsWide, lhs.pixelsHigh == rhs.pixelsHigh,
           lhs.colorSpace == rhs.colorSpace, lhs.bitmapFormat == rhs.bitmapFormat,

@@ -1,8 +1,30 @@
+import AppKit
 import XCTest
 @testable import minimon
 
 @MainActor
 final class StatusBarViewSnapshotTests: XCTestCase {
+  func test_snapshotComparisonRequiresExactSamplesAndSize() throws {
+    let snapshot = Snapshot(cpu: 0.5, gpu: 0, ram: 0)
+    let bitmap = SnapshotHelpers.render(visibility: .allOn, snapshot: snapshot)
+    let original = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+    let encodedAgain = try XCTUnwrap(bitmap.representation(using: .png, properties: [.interlaced: true]))
+    XCTAssertTrue(SnapshotHelpers.samePixels(original, encodedAgain))
+
+    // The top-left pixel is transparent. Change only its alpha by one step.
+    var pixel = [0, 0, 0, 1]
+    bitmap.setPixel(&pixel, atX: 0, y: 0)
+    let changed = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
+    XCTAssertFalse(SnapshotHelpers.samePixels(original, changed))
+
+    let narrow = SnapshotHelpers.render(
+      visibility: MetricVisibility(cpu: true, gpu: false, ram: false),
+      snapshot: snapshot
+    )
+    let smaller = try XCTUnwrap(narrow.representation(using: .png, properties: [:]))
+    XCTAssertFalse(SnapshotHelpers.samePixels(original, smaller))
+  }
+
   func test_cpuOnlyAt50() throws {
     try SnapshotHelpers.assertSnapshot(
       visibility: MetricVisibility(cpu: true, gpu: false, ram: false),
