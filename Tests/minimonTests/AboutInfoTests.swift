@@ -4,36 +4,38 @@ import XCTest
 
 final class AboutInfoTests: XCTestCase {
   @MainActor
-  func testNativeAboutItemShowsBundleVersionAndKeepsKeyboardAction() throws {
+  func testNativeAboutSubmenuAndKeyboardActions() throws {
     let suite = UUID().uuidString
     let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
     defer { defaults.removePersistentDomain(forName: suite) }
     let controller = StatusBarController(preferences: Preferences(defaults: defaults)) { _ in }
     let menu = controller.menu
-    let about = try XCTUnwrap(menu.items.first { $0.action == NSSelectorFromString("showAbout") })
+    let about = try XCTUnwrap(menu.item(withTitle: AboutInfo.title(locale: .current)))
     let version = try XCTUnwrap(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
-    XCTAssertFalse(version.hasPrefix("v"))
-    XCTAssertEqual(StatusBarController.displayVersion("v" + version), "v" + version)
-    XCTAssertNil(about.badge)
-    XCTAssertEqual(about.title, "About Minimon")
-    let label = controller.versionLabel
-    XCTAssertEqual(label.stringValue, "v" + version)
-    XCTAssertFalse(label.drawsBackground)
-    XCTAssertFalse(label.isAccessibilityElement())
-    XCTAssertNil(label.hitTest(NSPoint(x: label.bounds.midX, y: label.bounds.midY)))
-    XCTAssertEqual(label.textColor, .tertiaryLabelColor)
-    controller.menu(menu, willHighlight: about)
-    XCTAssertEqual(label.textColor, .selectedMenuItemTextColor)
-    controller.menu(menu, willHighlight: nil)
-    XCTAssertEqual(label.textColor, .tertiaryLabelColor)
-    XCTAssertTrue(about.isAccessibilityElement())
-    XCTAssertEqual(about.accessibilityLabel(), "About Minimon, version \(version)")
     XCTAssertNil(about.view)
+    XCTAssertTrue(about.hasSubmenu)
     XCTAssertTrue(about.isEnabled)
-    XCTAssertTrue(about.target === controller)
-    XCTAssertEqual(about.action, NSSelectorFromString("showAbout"))
-    XCTAssertEqual(about.keyEquivalent, "")
+    let submenu = try XCTUnwrap(about.submenu)
+    submenu.update()
+    XCTAssertEqual(submenu.items.first?.title, "Minimon v" + version)
+    XCTAssertTrue(submenu.items.dropLast().allSatisfy { !$0.isEnabled && $0.action == nil })
+    let github = try XCTUnwrap(submenu.items.last)
+    XCTAssertEqual(github.title, "GitHub")
+    XCTAssertTrue(github.isEnabled)
+    XCTAssertTrue(github.target === controller)
+    XCTAssertEqual(github.action, NSSelectorFromString("openRepository"))
+    XCTAssertTrue(controller.responds(to: github.action))
+    XCTAssertEqual(StatusBarController.repositoryURL.absoluteString, "https://github.com/ihororlovskyi/minimon")
     XCTAssertEqual(menu.item(withTitle: "Quit Minimon")?.keyEquivalent, "q")
+  }
+
+  func testLocalizedAboutWithoutInventedDatesOrDuplicateVersions() {
+    XCTAssertEqual(AboutInfo.title(locale: english), "About Minimon")
+    XCTAssertEqual(AboutInfo.title(locale: ukrainian), "Про Minimon")
+    XCTAssertEqual(AboutInfo.lines(info: [:], locale: english), ["Minimon"])
+    let info = ["CFBundleShortVersionString": " v0.0.7 ", AboutInfo.buildDateKey: "2026-07-26"]
+    XCTAssertEqual(AboutInfo.lines(info: info, locale: english), ["Minimon v0.0.7", "Built July 26, 2026"])
+    XCTAssertTrue(AboutInfo.lines(info: info, locale: ukrainian).last?.hasPrefix("Зібрано") == true)
   }
 
   private let english = Locale(identifier: "en_US")
@@ -62,28 +64,5 @@ final class AboutInfoTests: XCTestCase {
   func testInvalidDistributionDateStillAllowsVerifiedBuild() {
     let info = [AboutInfo.buildDateKey: "2024-02-29", AboutInfo.distributionDateKey: "2026-02-29"]
     XCTAssertEqual(AboutInfo.dateLine(info: info, locale: english), "Built February 29, 2024")
-  }
-
-  func testMissingDateLeavesOnlyGitHub() {
-    let url = URL(string: "https://github.com/ihororlovskyi/minimon")!
-    XCTAssertEqual(AboutInfo.credits(dateLine: nil, repositoryURL: url).string, "GitHub")
-  }
-
-  func testOnlyGitHubIsClickable() {
-    let url = URL(string: "https://github.com/ihororlovskyi/minimon")!
-    let credits = AboutInfo.credits(dateLine: "Built July 26, 2026", repositoryURL: url)
-    XCTAssertEqual(credits.string, "Built July 26, 2026\nGitHub")
-    XCTAssertNil(credits.attribute(.link, at: 0, effectiveRange: nil))
-    XCTAssertEqual(credits.attribute(.link, at: credits.length - 1, effectiveRange: nil) as? URL, url)
-  }
-
-  @MainActor
-  func testNativePanelSuppressesDuplicateBuildNumber() throws {
-    let options = StatusBarController.aboutOptions()
-    let version = try XCTUnwrap(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)
-    XCTAssertEqual(options[.applicationVersion] as? String, "v" + version)
-    XCTAssertEqual(options[.version] as? String, "")
-    XCTAssertEqual(options[.applicationName] as? String, "Minimon")
-    XCTAssertNotNil(Bundle.main.infoDictionary?["NSHumanReadableCopyright"])
   }
 }

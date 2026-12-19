@@ -57,7 +57,7 @@ final class DockTests: XCTestCase {
   }
 
   func testGraphicsOnlyDockAtSmallSizes() throws {
-    for size in [32, 48, 64, 128] {
+    for size in [16, 24, 32, 48, 64, 128] {
       var placeholder: Data?
       for metric in Preferences.Metric.allCases {
         let missing = DockMetricView(reading: DockReading(metric: metric, snapshot: nil))
@@ -65,19 +65,65 @@ final class DockTests: XCTestCase {
         let rep = try XCTUnwrap(missing.bitmapImageRepForCachingDisplay(in: missing.bounds))
         missing.cacheDisplay(in: missing.bounds, to: rep)
         let data = try XCTUnwrap(rep.representation(using: .png, properties: [:]))
-        if let placeholder { XCTAssertEqual(data, placeholder) }
-        placeholder = data
+        if metric != .gpu {
+          if let placeholder { XCTAssertEqual(data, placeholder) }
+          placeholder = data
+        }
         XCTAssertTrue(missing.accessibilityLabel()?.contains(metric.rawValue.uppercased() + " N/A") == true)
       }
-      let gpu = DockMetricView(reading: DockReading(metric: .gpu, snapshot: Snapshot(cpu: 0, gpu: 1, ram: 0)))
-      gpu.setFrameSize(NSSize(width: size, height: size))
-      let bitmap = try XCTUnwrap(gpu.bitmapImageRepForCachingDisplay(in: gpu.bounds))
-      gpu.cacheDisplay(in: gpu.bounds, to: bitmap)
-      let color = try XCTUnwrap(bitmap.colorAt(x: bitmap.pixelsWide / 2, y: bitmap.pixelsHigh / 2)?.usingColorSpace(.sRGB))
-      XCTAssertGreaterThan(color.blueComponent, color.greenComponent)
-      XCTAssertGreaterThan(color.greenComponent, color.redComponent)
-      XCTAssertEqual(gpu.accessibilityLabel(), "GPU 100%")
     }
+  }
+
+  func testGPUGridReachesEveryEdgeAndPreservesTimeRange() throws {
+    for size in [16, 24, 32, 48, 64, 128] {
+      for scale in [1, 2] {
+        let pixels = size * scale
+        let full = try gpuBitmap(Array(repeating: 1, count: 16), size: size, scale: scale)
+        let last = pixels - 1
+        for edge in [0, last] {
+          XCTAssertTrue(isBlue(full, edge, 0))
+          XCTAssertTrue(isBlue(full, edge, last))
+          XCTAssertFalse(isBlue(full, edge, pixels / 2))
+          XCTAssertFalse(isBlue(full, pixels / 2 - 1, edge))
+        }
+        var peaks = [Double?](repeating: nil, count: 16)
+        peaks[0] = 1
+        peaks[1] = 0
+        peaks[15] = 0
+        let sparse = try gpuBitmap(peaks, size: size, scale: scale)
+        XCTAssertTrue(isBlue(sparse, 0, 0))
+        XCTAssertFalse(isBlue(sparse, last, 0))
+        XCTAssertTrue(isBlue(sparse, last, last))
+        XCTAssertFalse(isBlue(sparse, pixels / 2, last))
+        peaks[15] = nil
+        let missing = try gpuBitmap(peaks, size: size, scale: scale)
+        XCTAssertTrue(isBlue(missing, 0, 0))
+        XCTAssertFalse(isBlue(missing, last, last))
+      }
+    }
+  }
+
+  private func gpuBitmap(_ peaks: [Double?], size: Int, scale: Int) throws -> NSBitmapImageRep {
+    let sample = Snapshot(cpu: 0, gpu: peaks.last ?? nil, ram: 0)
+    let slots = peaks.map { LoadHistory.Slot(gpu: $0) }
+    let view = DockMetricView(reading: DockReading(metric: .gpu, snapshot: sample, slots: slots))
+    view.setFrameSize(NSSize(width: size, height: size))
+    let bitmap = try XCTUnwrap(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: size * scale,
+      pixelsHigh: size * scale, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
+      isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+    let context = try XCTUnwrap(NSGraphicsContext(bitmapImageRep: bitmap))
+    NSGraphicsContext.saveGraphicsState()
+    defer { NSGraphicsContext.restoreGraphicsState() }
+    NSGraphicsContext.current = context
+    context.cgContext.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
+    view.draw(view.bounds)
+    XCTAssertEqual(view.accessibilityLabel(), "GPU " + view.reading.value)
+    return bitmap
+  }
+
+  private func isBlue(_ bitmap: NSBitmapImageRep, _ x: Int, _ y: Int) -> Bool {
+    guard let color = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.sRGB) else { return false }
+    return color.blueComponent > color.greenComponent && color.greenComponent > color.redComponent
   }
 
   func testDockHistoryRetainsPeaksAndGapsWhenSwitching() {

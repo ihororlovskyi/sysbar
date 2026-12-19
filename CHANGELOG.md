@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+1. About Minimon opens a native submenu with the version, a localized release or build date and a GitHub link.
+2. The GPU Dock icon fills the square with blue cells and keeps 80 seconds of history visible across missing readings.
+
 ## [0.0.6] — 2026-12-19
 
 ### Version transition

@@ -77,6 +77,17 @@ final class DockMetricView: NSView {
     context.translateBy(x: bounds.midX - 64 * scale, y: bounds.midY - 64 * scale)
     context.scaleBy(x: scale, y: scale)
     NSColor.black.setFill()
+    if reading.metric == .gpu {
+      let square = NSRect(x: 0, y: 0, width: 128, height: 128)
+      square.fill()
+      if reading.gpuPeaks.allSatisfy({ $0 == nil }) {
+        drawUnavailable()
+      } else {
+        drawGPU(in: square, context: context)
+      }
+      return
+    }
+
     let tile = NSRect(x: 6, y: 6, width: 116, height: 116)
     NSBezierPath(roundedRect: tile, xRadius: 23, yRadius: 23).fill()
     guard let percent = reading.percent else {
@@ -87,7 +98,7 @@ final class DockMetricView: NSView {
     let chart = tile.insetBy(dx: 10, dy: 14)
     switch reading.metric {
     case .cpu: drawCPU(in: chart)
-    case .gpu: drawGPU(in: chart)
+    case .gpu: break
     case .ram: drawRAM(percent, in: chart)
     }
   }
@@ -130,13 +141,31 @@ final class DockMetricView: NSView {
     path.fill()
   }
 
-  private func drawGPU(in rect: NSRect) {
-    let step = rect.width / CGFloat(reading.gpuPeaks.count)
+  private func drawGPU(in rect: NSRect, context: CGContext) {
+    let pixels = max(1, Int(context.convertToDeviceSpace(rect).width.rounded()))
+    let peaks = reading.gpuPeaks
+    // Reserve a pixel between cells. Merge adjacent time slots only when
+    // the raster cannot fit all 16 columns, retaining the full time span.
+    let count = min(16, (pixels + 1) / 2)
+    let gap = max(1, pixels / 64)
+    let unit = rect.width / CGFloat(pixels)
+    func cell(_ index: Int) -> (offset: CGFloat, length: CGFloat) {
+      let start = index * (pixels + gap) / count
+      let end = (index + 1) * (pixels + gap) / count - gap
+      return (CGFloat(start) * unit, CGFloat(end - start) * unit)
+    }
+
     NSColor(srgbRed: 0.1, green: 0.58, blue: 1, alpha: 1).setFill()
-    for (i, peak) in reading.gpuPeaks.enumerated() {
-      guard let peak else { continue }
-      let x = rect.minX + CGFloat(i) * step
-      NSRect(x: x + 1, y: rect.minY, width: step - 2, height: max(2, peak * rect.height)).fill()
+    for column in 0..<count {
+      let first = column * peaks.count / count
+      let end = (column + 1) * peaks.count / count
+      guard let peak = peaks[first..<end].compactMap({ $0 }).max() else { continue }
+      let x = cell(column)
+      let rows = max(1, Int((peak * Double(count)).rounded()))
+      for row in 0..<rows {
+        let y = cell(row)
+        NSRect(x: x.offset, y: y.offset, width: x.length, height: y.length).fill()
+      }
     }
   }
 

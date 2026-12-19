@@ -1,4 +1,4 @@
-import AppKit
+import Foundation
 
 enum AboutInfo {
   static let buildDateKey = "MinimonBuildDate"
@@ -28,18 +28,16 @@ enum AboutInfo {
     return "\(label) \(formatter.string(from: date))"
   }
 
-  static func credits(dateLine: String?, repositoryURL: URL) -> NSAttributedString {
-    let paragraph = NSMutableParagraphStyle()
-    paragraph.alignment = .center
-    paragraph.lineSpacing = 3
-    let style: [NSAttributedString.Key: Any] = [
-      .font: NSFont.systemFont(ofSize: 11), .paragraphStyle: paragraph,
-    ]
-    let credits = NSMutableAttributedString(string: dateLine.map { $0 + "\n" } ?? "", attributes: style)
-    var link = style
-    link[.link] = repositoryURL
-    credits.append(NSAttributedString(string: "GitHub", attributes: link))
-    return credits
+  static func title(locale: Locale) -> String {
+    locale.language.languageCode?.identifier == "uk" ? "Про Minimon" : "About Minimon"
+  }
+
+  static func lines(info: [String: Any], locale: Locale) -> [String] {
+    let version = (info["CFBundleShortVersionString"] as? String ?? "")
+      .trimmingCharacters(in: .whitespacesAndNewlines)
+      .drop(while: { $0 == "v" || $0 == "V" })
+    let name = version.isEmpty ? "Minimon" : "Minimon v\(version)"
+    return [name, dateLine(info: info, locale: locale)].compactMap { $0 }
   }
 
   private static func parse(_ value: Any?) -> Date? {

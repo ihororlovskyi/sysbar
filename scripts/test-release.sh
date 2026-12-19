@@ -53,6 +53,6 @@ echo
 echo "✓ Done."
 echo "  Verify visually:"
 echo "    - Finder: open /Applications  (icon should be minimon.app)"
-echo "    - menu-bar item: click the icon, confirm 'About minimon' opens the system panel"
-echo "    - About panel: one v-prefixed version, localized build date, clickable GitHub row, copyright"
+echo "    - About Minimon: open the submenu with Right Arrow, check name and version"
+echo "    - Check the localized build or release date and press Return on GitHub to open the repository"
 echo "    - Quit row: 'Quit minimon'"
