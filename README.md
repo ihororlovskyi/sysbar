@@ -17,27 +17,19 @@ Click the CPU, GPU or RAM row to toggle its menu bar indicator. The rows and gra
 
 ## Show a live metric in the Dock
 
-Open **Dock Icon** in the menu bar and enable **Show in Dock**. Choose **CPU**, **GPU** or **RAM** to display one graph or gauge. The Dock icon has no text. Its accessibility label includes the metric and value. A gray slashed circle means the reading is unavailable. The Dock follows the refresh interval even when its metric is hidden in the menu bar.
+Open **Dock Icon** in the menu bar and enable **Show in Dock**. Choose **CPU**, **GPU** or **RAM** to display one graph or gauge. The Dock icon has no text. Read the exact percentage in the menu. A gray slashed circle means the reading is unavailable. The Dock follows the refresh interval even when its metric is hidden in the menu bar.
 
 CPU uses a filled graph and GPU uses blue vertical bars. Both show the last 80 seconds of five-second peaks. The RAM gauge turns yellow for Warning and red for Critical based on macOS memory pressure.
 
 The Dock icon starts off. Minimon remembers both the switch and the selected metric across launches.
 
-## Install the current release
+## Install Minimon
 
-The [latest published build](https://github.com/ihororlovskyi/minimon/releases/latest) is still named `sysbar`. The Minimon name and charts are on the development branch pending release.
+Download [Minimon v0.0.6](https://github.com/ihororlovskyi/minimon/releases/tag/v0.0.6) for Apple Silicon Macs. Extract the ZIP and drag `minimon.app` to Applications. This build is ad hoc signed.
 
-```zsh
-brew tap ihororlovskyi/tap
-brew trust --cask ihororlovskyi/tap/sysbar
-brew install --cask ihororlovskyi/tap/sysbar
-```
+## Existing SysBar installations
 
-Trust persists on your Mac. To update, run `brew update` and `brew upgrade --cask sysbar`. To uninstall, run `brew uninstall --cask sysbar`.
-
-For manual installation, extract the release zip and drag `sysbar.app` to Applications. On first launch, right-click the app and choose Open.
-
-## Moving to Minimon
+GitHub Latest and the Homebrew `sysbar` cask still point to SysBar v0.2.0. Minimon starts a separate version sequence. Neither channel automatically replaces SysBar with Minimon.
 
 Quit SysBar before launching `minimon.app`. Minimon copies the SysBar refresh interval and visibility settings once, preserving any existing Minimon choices. The old settings stay intact. Disable Launch at Login in SysBar and enable it again in Minimon if needed. Homebrew migration requires the new release and cask to be published.
 

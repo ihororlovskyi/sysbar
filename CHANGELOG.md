@@ -6,20 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### 0.0.6 candidate and version transition
+## [0.0.6]
+
+### Version transition
 
 Minimon uses a patch-only sequence starting with 0.0.6. Future release tags use `v0.0.N`, incrementing only N. About shows the same lowercase `v` prefix once. Bundle versions stay numeric.
-The five earlier
-releases retain their original numbers and tags below. The public
+The five earlier releases retain their original numbers and tags below. The public
 `v0.1.0-rc3` candidate and `v0.1.0` share the same source tree and count
 once. Local Minimon builds 0.2.1 and 0.2.2 were never published.
 
 Version 0.0.6 sorts below 0.2.0 and those local builds. For a manual update,
 quit the old app and replace it with the new bundle, keeping preferences.
-For Homebrew, wait until the `minimon` cask is published. Then quit SysBar,
-run `brew uninstall --cask sysbar` without `--zap`, and install
-`brew install --cask ihororlovskyi/tap/minimon`. A regular upgrade may skip
-the lower version.
+The Homebrew `sysbar` cask remains at 0.2.0. Install Minimon manually from its release page.
 
 ### Added
 
@@ -34,7 +32,7 @@ the lower version.
 
 - Renamed the app to Minimon. The project, target and scheme use `minimon`. Release builds produce `minimon.app` and `minimon-<version>.zip`.
 - `CFBundleIdentifier` is now `com.ihororlovskyi.minimon` (was `com.ihororlovskyi.sysbar`), and `UserDefaults` keys moved from `sysbar.*` to `minimon.*`. Unlike the previous rename, settings are migrated: on first launch the app copies metric visibility and the refresh interval from the old `com.ihororlovskyi.sysbar` domain once, unless the new domain already has its own values. The old domain is left untouched.
-- The release-date `Info.plist` key is now `MinimonReleaseDate` (was `SysbarReleaseDate`), and the snapshot re-record switch is `MINIMON_SNAPSHOT_RECORD=1` (was `SYSBAR_SNAPSHOT_RECORD`).
+- About shows the build date when stamped and reserves the release date for confirmed distribution metadata.
 - GitHub repository renamed `ihororlovskyi/sysbar` → `ihororlovskyi/minimon`. The `About` panel link and the changelog links point at the new slug; GitHub still serves the old URL via redirect.
 - Launch at Login requires re-enabling in Minimon. The published Homebrew cask remains `sysbar` until the tap migration.
 
@@ -120,7 +118,8 @@ Initial release.
 - `scripts/update-cask.sh` — bumps `version` / `sha256` in the tap cask.
 - Homebrew tap at [`ihororlovskyi/homebrew-tap`](https://github.com/ihororlovskyi/homebrew-tap), installable via `brew install --cask chipbar`.
 
-[Unreleased]: https://github.com/ihororlovskyi/minimon/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/ihororlovskyi/minimon/compare/v0.0.6...HEAD
+[0.0.6]: https://github.com/ihororlovskyi/minimon/compare/v0.2.0...v0.0.6
 [0.2.0]: https://github.com/ihororlovskyi/minimon/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/ihororlovskyi/chipbar/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/ihororlovskyi/chipbar/compare/v0.1.1...v0.1.2
