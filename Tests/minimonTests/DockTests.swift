@@ -90,6 +90,9 @@ final class DockTests: XCTestCase {
           XCTAssertFalse(isBlue(full, edge, pixels / 2))
           XCTAssertFalse(isBlue(full, pixels / 2 - 1, edge))
         }
+        let widths = (0..<pixels).map { isBlue(full, $0, 0) }.split(separator: false).map(\.count)
+        XCTAssertEqual(widths.count, min(16, pixels / 2))
+        XCTAssertEqual(Set(widths).count, 1)
         var peaks = [Double?](repeating: nil, count: 16)
         peaks[0] = 1
         peaks[1] = 0
@@ -98,7 +101,7 @@ final class DockTests: XCTestCase {
         XCTAssertTrue(isBlue(sparse, 0, 0))
         XCTAssertFalse(isBlue(sparse, last, 0))
         XCTAssertTrue(isBlue(sparse, last, last))
-        XCTAssertFalse(isBlue(sparse, pixels / 2, last))
+        XCTAssertFalse(isBlue(sparse, pixels / 4, last))
         peaks[15] = nil
         let missing = try gpuBitmap(peaks, size: size, scale: scale)
         XCTAssertTrue(isBlue(missing, 0, 0))

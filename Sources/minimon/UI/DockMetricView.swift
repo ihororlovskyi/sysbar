@@ -149,10 +149,13 @@ final class DockMetricView: NSView {
     let count = min(16, (pixels + 1) / 2)
     let gap = max(1, pixels / 64)
     let unit = rect.width / CGFloat(pixels)
-    func cell(_ index: Int) -> (offset: CGFloat, length: CGFloat) {
-      let start = index * (pixels + gap) / count
-      let end = (index + 1) * (pixels + gap) / count - gap
-      return (CGFloat(start) * unit, CGFloat(end - start) * unit)
+    // Keep every square the same size. Distribute spare pixels across
+    // internal gaps and anchor the first and last cells to opposite edges.
+    let side = (pixels - (count - 1) * gap) / count
+    let length = CGFloat(side) * unit
+    func offset(_ index: Int) -> CGFloat {
+      let pitch = CGFloat(pixels - side) / CGFloat(max(1, count - 1))
+      return (CGFloat(index) * pitch).rounded() * unit
     }
 
     NSColor(srgbRed: 0.1, green: 0.58, blue: 1, alpha: 1).setFill()
@@ -160,11 +163,10 @@ final class DockMetricView: NSView {
       let first = column * peaks.count / count
       let end = (column + 1) * peaks.count / count
       guard let peak = peaks[first..<end].compactMap({ $0 }).max() else { continue }
-      let x = cell(column)
+      let x = offset(column)
       let rows = max(1, Int((peak * Double(count)).rounded()))
       for row in 0..<rows {
-        let y = cell(row)
-        NSRect(x: x.offset, y: y.offset, width: x.length, height: y.length).fill()
+        NSRect(x: x, y: offset(row), width: length, height: length).fill()
       }
     }
   }
