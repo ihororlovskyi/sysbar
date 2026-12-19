@@ -17,8 +17,6 @@ final class StatusBarController: NSObject {
   private let fiveSecondsItem = NSMenuItem(title: "5 sec", action: nil, keyEquivalent: "")
   private let loginItemMenuItem = NSMenuItem(title: "Launch at Login", action: nil, keyEquivalent: "")
   private let loginItem = LoginItem()
-  private let about = NSMenuItem(title: "About Minimon", action: #selector(showAbout), keyEquivalent: "")
-  let versionLabel = AboutVersionLabel(labelWithString: "")
   let cpuReading = MetricReadingView(.cpu)
   let gpuReading = MetricReadingView(.gpu)
   let ramReading = MetricReadingView(.ram)
@@ -181,16 +179,7 @@ final class StatusBarController: NSObject {
     loginItemMenuItem.action = #selector(toggleLaunchAtLogin)
     menu.addItem(loginItemMenuItem)
 
-    if let version = Self.appVersion(in: .main) {
-      versionLabel.stringValue = Self.displayVersion(version)
-      versionLabel.font = menu.font ?? .menuFont(ofSize: 0)
-      versionLabel.textColor = .tertiaryLabelColor
-      versionLabel.setAccessibilityElement(false)
-      versionLabel.sizeToFit()
-      about.setAccessibilityLabel("About Minimon, version \(version)")
-    }
-    about.target = self
-    menu.addItem(about)
+    menu.addItem(makeAboutItem())
 
     menu.addItem(.separator())
     let quit = NSMenuItem(title: "Quit Minimon", action: #selector(quitApp), keyEquivalent: "q")
@@ -198,31 +187,26 @@ final class StatusBarController: NSObject {
     menu.addItem(quit)
   }
 
-  @objc private func showAbout() {
-    NSApp.activate(ignoringOtherApps: true)
-    NSApp.orderFrontStandardAboutPanel(options: Self.aboutOptions())
+  func makeAboutItem(info: [String: Any] = Bundle.main.infoDictionary ?? [:],
+                     locale: Locale = AboutInfo.menuLocale()) -> NSMenuItem {
+    let title = AboutInfo.title(locale: locale)
+    let item = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+    let submenu = NSMenu(title: title)
+    submenu.autoenablesItems = false
+    // Arrow keys skip disabled rows. Announce their contents on the parent.
+    let details = AboutInfo.lines(info: info, locale: locale, name: title)
+    item.setAccessibilityLabel(details.joined(separator: ", "))
+    for line in AboutInfo.lines(info: info, locale: locale) {
+      submenu.addItem(withTitle: line, action: nil, keyEquivalent: "").isEnabled = false
+    }
+    let github = submenu.addItem(withTitle: "GitHub", action: #selector(openRepository), keyEquivalent: "")
+    github.target = self
+    item.submenu = submenu
+    return item
   }
 
-  static func aboutOptions(bundle: Bundle = .main, locale: Locale = .current) -> [NSApplication.AboutPanelOptionKey: Any] {
-    let info = bundle.infoDictionary ?? [:]
-    let line = AboutInfo.dateLine(info: info, locale: locale)
-    return [
-      .applicationName: "Minimon",
-      .applicationVersion: appVersion(in: bundle).map(displayVersion) ?? "",
-      // Omitting this key lets AppKit append CFBundleVersion in parentheses.
-      .version: "",
-      .credits: AboutInfo.credits(dateLine: line, repositoryURL: repositoryURL),
-    ]
-  }
-
-  static func displayVersion(_ version: String) -> String {
-    "v" + version.drop(while: { $0 == "v" || $0 == "V" })
-  }
-
-  private static func appVersion(in bundle: Bundle) -> String? {
-    let version = bundle.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-    guard let text = version?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
-    return text
+  @objc private func openRepository() {
+    NSWorkspace.shared.open(Self.repositoryURL)
   }
 
   @objc private func toggleCPU() { toggle(.cpu, item: cpuItem) }
@@ -341,28 +325,13 @@ extension StatusBarController: NSMenuDelegate {
       reading.highlighted = item.isHighlighted
       content.addSubview(reading)
     }
-    guard !versionLabel.stringValue.isEmpty else { return }
-    let row = content.convert(window.convertFromScreen(about.accessibilityFrame()), from: nil)
-    guard row.intersects(content.bounds) else { return }
-    // Match the trailing shortcut inset, including the label's text padding.
-    versionLabel.setFrameOrigin(NSPoint(x: row.maxX - 11 - versionLabel.frame.width,
-                                        y: floor(row.midY - versionLabel.frame.height / 2)))
-    versionLabel.textColor = about.isHighlighted ? .selectedMenuItemTextColor : .tertiaryLabelColor
-    content.addSubview(versionLabel)
   }
 
   func menu(_ menu: NSMenu, willHighlight item: NSMenuItem?) {
     for (row, reading) in metricRows { reading.highlighted = row === item }
-    versionLabel.textColor = item === about ? .selectedMenuItemTextColor : .tertiaryLabelColor
   }
 
   func menuDidClose(_ menu: NSMenu) {
     for (_, reading) in metricRows { reading.removeFromSuperview() }
-    versionLabel.removeFromSuperview()
   }
-}
-
-// The native About item owns the entire hit area and announces the version.
-final class AboutVersionLabel: NSTextField {
-  override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

@@ -4,7 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [Unreleased] — 0.0.7
+
+### Changed
+
+About Minimon opens a native submenu in English or Ukrainian with the version,
+a release or build date and a GitHub link. The GPU Dock icon fills the square
+with blue cells. Zero usage lights one bottom cell and missing samples leave
+gaps. On narrow drawing surfaces, adjacent peaks share a column to preserve
+the full 80 seconds.
+
+### Removed
+
+The separate About window and its copyright line have been removed.
 
 ## [0.0.6] — 2026-12-19
 

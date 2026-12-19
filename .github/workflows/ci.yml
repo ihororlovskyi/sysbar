@@ -24,9 +24,13 @@ jobs:
             -project minimon.xcodeproj \
             -scheme minimon \
             -destination 'platform=macOS,arch=arm64' \
-            -enableCodeCoverage YES \
-            | xcpretty || (xcodebuild test \
-              -project minimon.xcodeproj \
-              -scheme minimon \
-              -destination 'platform=macOS,arch=arm64' \
-              -enableCodeCoverage YES)
+            -enableCodeCoverage YES
+
+      - name: Save mismatched status bar snapshots
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: status-bar-actual
+          path: Tests/minimonTests/__Snapshots__/**/*-actual.png
+          if-no-files-found: ignore
+          retention-days: 3

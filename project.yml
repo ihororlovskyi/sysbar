@@ -15,7 +15,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.ihororlovskyi.minimon
-        MARKETING_VERSION: "0.0.6"
+        MARKETING_VERSION: "0.0.7"
         CURRENT_PROJECT_VERSION: "$(MARKETING_VERSION)"
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         ARCHS: arm64
