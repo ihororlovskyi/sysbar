@@ -31,6 +31,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: status-bar-actual
-          path: Tests/minimonTests/__Snapshots__/*-actual.png
+          path: Tests/minimonTests/__Snapshots__/**/*-actual.png
           if-no-files-found: ignore
           retention-days: 3

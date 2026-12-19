@@ -1,20 +1,10 @@
 import AppKit
-import CryptoKit
 import XCTest
 @testable import minimon
 
 enum SnapshotHelpers {
   static let scale: CGFloat = 2
   static let height: CGFloat = 22
-
-  // macOS 15 rasterizes a handful of glyph-edge pixels differently on fractional
-  // cell widths. Pin the entire reviewed PNG for each variant, with no tolerance.
-  // Review the saved -actual.png before updating its SHA-256 with shasum -a 256.
-  private static let macOS15References = [
-    "cpu-gpu-5-25": "78b7bc0ad8ea72c5cccc098c71dafafdba250e4252e203285645976c4671b51a",
-    "cpu-only-50": "6e3c3f3e34ed9543cf0ce628e9a774bd03f01fecbc585c4fb7b7d2445220d0e7",
-    "gpu-only-25": "2fc1a6b3b2f9e9cd0b90df1c9bfa49b8f519464121f8b9c3bad71a07b9002051",
-  ]
 
   @MainActor
   static func render(visibility: MetricVisibility, snapshot: Snapshot) -> NSBitmapImageRep {
@@ -58,6 +48,26 @@ enum SnapshotHelpers {
       .appendingPathComponent("__Snapshots__")
   }
 
+  // Compare every decoded sample, ignoring PNG compression and row padding.
+  private static func samePixels(_ actual: Data, _ reference: Data) -> Bool {
+    guard let lhs = NSBitmapImageRep(data: actual), let rhs = NSBitmapImageRep(data: reference),
+          lhs.pixelsWide == rhs.pixelsWide, lhs.pixelsHigh == rhs.pixelsHigh,
+          lhs.colorSpace == rhs.colorSpace, lhs.bitmapFormat == rhs.bitmapFormat,
+          lhs.bitsPerSample == rhs.bitsPerSample, lhs.samplesPerPixel == rhs.samplesPerPixel,
+          lhs.hasAlpha == rhs.hasAlpha else { return false }
+
+    var a = [Int](repeating: 0, count: lhs.samplesPerPixel)
+    var b = a
+    for y in 0..<lhs.pixelsHigh {
+      for x in 0..<lhs.pixelsWide {
+        lhs.getPixel(&a, atX: x, y: y)
+        rhs.getPixel(&b, atX: x, y: y)
+        if a != b { return false }
+      }
+    }
+    return true
+  }
+
   @MainActor
   static func assertSnapshot(
     visibility: MetricVisibility,
@@ -72,27 +82,16 @@ enum SnapshotHelpers {
       return
     }
 
-    let dir = snapshotsDir(for: file)
+    // macOS 15.8.3 differs at 3–9 glyph-edge pixels in these fractional-width
+    // renders (GitHub Actions run 50511609666). Keep a single exact reference per case.
+    var dir = snapshotsDir(for: file)
+    if ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 15,
+       ["cpu-only-50", "gpu-only-25", "cpu-gpu-5-25"].contains(name) {
+      dir.appendPathComponent("macos15")
+    }
     let referenceURL = dir.appendingPathComponent("\(name).png")
     let recordMode = ProcessInfo.processInfo.environment["MINIMON_SNAPSHOT_RECORD"] == "1"
     let referenceExists = FileManager.default.fileExists(atPath: referenceURL.path)
-
-    let actualURL = dir.appendingPathComponent("\(name)-actual.png")
-
-    if ProcessInfo.processInfo.operatingSystemVersion.majorVersion == 15,
-       let expected = macOS15References[name] {
-      let digest = SHA256.hash(data: actualData).map { String(format: "%02x", $0) }.joined()
-      if recordMode || digest != expected {
-        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        try actualData.write(to: actualURL)
-        XCTFail(
-          "Review macOS 15 snapshot at \(actualURL.path) before updating macOS15References. SHA-256 \(digest), expected \(expected)",
-          file: file,
-          line: line
-        )
-      }
-      return
-    }
 
     if recordMode || !referenceExists {
       try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -115,8 +114,9 @@ enum SnapshotHelpers {
       return
     }
 
-    if actualData != referenceData {
-      try? actualData.write(to: actualURL)
+    if !samePixels(actualData, referenceData) {
+      let actualURL = dir.appendingPathComponent("\(name)-actual.png")
+      try actualData.write(to: actualURL)
       XCTFail(
         "snapshot mismatch for \(name); actual saved at \(actualURL.path). Re-record with MINIMON_SNAPSHOT_RECORD=1 if change is intended.",
         file: file,
