@@ -25,12 +25,14 @@ The Dock icon starts off. Minimon remembers both the switch and the selected met
 
 ## Install Minimon
 
-Download [Minimon v0.0.6](https://github.com/ihororlovskyi/minimon/releases/tag/v0.0.6) for Apple Silicon Macs. Extract the ZIP and drag `minimon.app` to Applications. This build is ad hoc signed.
+Download [Minimon v0.0.6](https://github.com/ihororlovskyi/minimon/releases/tag/v0.0.6) for Apple Silicon Macs. Extract the ZIP and drag `minimon.app` to Applications.
+
+This build is ad hoc signed and is not notarized. Verify the ZIP's SHA-256 against the release page before opening the app. If macOS blocks the first launch and you trust the download, follow [Apple's instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/mh40616/mac).
 
 ## Existing SysBar installations
 
 GitHub Latest and the Homebrew `sysbar` cask still point to SysBar v0.2.0. Minimon starts a separate version sequence. Neither channel automatically replaces SysBar with Minimon.
 
-Quit SysBar before launching `minimon.app`. Minimon copies the SysBar refresh interval and visibility settings once, preserving any existing Minimon choices. The old settings stay intact. Disable Launch at Login in SysBar and enable it again in Minimon if needed. Homebrew migration requires the new release and cask to be published.
+Quit SysBar before launching `minimon.app`. Minimon copies the SysBar refresh interval and visibility settings once, preserving any existing Minimon choices. The old settings stay intact. Disable Launch at Login in SysBar and enable it again in Minimon if needed.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.

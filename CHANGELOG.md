@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.0.6]
+## [0.0.6] — 2026-12-19
 
 ### Version transition
 
@@ -32,6 +32,7 @@ The Homebrew `sysbar` cask remains at 0.2.0. Install Minimon manually from its r
 
 - Renamed the app to Minimon. The project, target and scheme use `minimon`. Release builds produce `minimon.app` and `minimon-<version>.zip`.
 - `CFBundleIdentifier` is now `com.ihororlovskyi.minimon` (was `com.ihororlovskyi.sysbar`), and `UserDefaults` keys moved from `sysbar.*` to `minimon.*`. Unlike the previous rename, settings are migrated: on first launch the app copies metric visibility and the refresh interval from the old `com.ihororlovskyi.sysbar` domain once, unless the new domain already has its own values. The old domain is left untouched.
+- The snapshot recording flag changed from `SYSBAR_SNAPSHOT_RECORD` to `MINIMON_SNAPSHOT_RECORD`.
 - About shows the build date when stamped and reserves the release date for confirmed distribution metadata.
 - GitHub repository renamed `ihororlovskyi/sysbar` → `ihororlovskyi/minimon`. The `About` panel link and the changelog links point at the new slug; GitHub still serves the old URL via redirect.
 - Launch at Login requires re-enabling in Minimon. The published Homebrew cask remains `sysbar` until the tap migration.
