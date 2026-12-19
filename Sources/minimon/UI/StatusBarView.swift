@@ -6,7 +6,7 @@ final class StatusBarView: NSView {
   static let preferredWidth: CGFloat = cellWidth * 3
   static let minimumWidth: CGFloat = 8
 
-  private var snapshot: Snapshot = .zero
+  private var snapshot = Snapshot(cpuUsage: nil, gpu: nil, ram: nil)
   private var visibility: MetricVisibility = .allOn
   private let labelFont = NSFont.systemFont(ofSize: 9, weight: .medium)
   private let valueFont = NSFont.monospacedDigitSystemFont(ofSize: 12, weight: .medium)
@@ -34,7 +34,7 @@ final class StatusBarView: NSView {
   override func draw(_ dirtyRect: NSRect) {
     super.draw(dirtyRect)
 
-    let visibleCells: [(String, Double)] = [
+    let visibleCells: [(String, Double?)] = [
       ("CPU", snapshot.cpu, visibility.cpu),
       ("GPU", snapshot.gpu, visibility.gpu),
       ("RAM", snapshot.ram, visibility.ram),
@@ -54,8 +54,8 @@ final class StatusBarView: NSView {
     }
   }
 
-  private func drawCell(label: String, value: Double, in rect: NSRect) {
-    let percent = Int((value * 100).rounded())
+  private func drawCell(label: String, value: Double?, in rect: NSRect) {
+    let percent = value.map { "\(Int(($0 * 100).rounded()))%" } ?? "—"
 
     let labelAttrs: [NSAttributedString.Key: Any] = [
       .font: labelFont,
@@ -66,9 +66,9 @@ final class StatusBarView: NSView {
 
     let valueAttrs: [NSAttributedString.Key: Any] = [
       .font: valueFont,
-      .foregroundColor: NSColor.labelColor,
+      .foregroundColor: label == "RAM" ? MemoryPressure.usageColor(snapshot.memory.pressure) : NSColor.labelColor,
     ]
-    let valueAS = NSAttributedString(string: "\(percent)%", attributes: valueAttrs)
+    let valueAS = NSAttributedString(string: percent, attributes: valueAttrs)
     let valueSize = valueAS.size()
 
     let spacing: CGFloat = 0
@@ -90,5 +90,27 @@ final class StatusBarView: NSView {
       height: valueSize.height
     )
     valueAS.draw(in: valueRect)
+  }
+}
+
+extension MemoryPressure {
+  // Only the current OS pressure signal affects the RAM percentage tint.
+  static func usageColor(_ level: MemoryPressure?) -> NSColor {
+    switch level {
+    case .warning: return warningText
+    case .critical: return criticalText
+    case .normal, nil: return .labelColor
+    }
+  }
+
+  // Darken yellow and red on light surfaces to keep the digits legible.
+  private static let warningText = NSColor(name: nil) { appearance in
+    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+      ? .systemYellow : NSColor(srgbRed: 0.48, green: 0.36, blue: 0, alpha: 1)
+  }
+  private static let criticalText = NSColor(name: nil) { appearance in
+    appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+      ? NSColor(srgbRed: 1, green: 0.48, blue: 0.46, alpha: 1)
+      : NSColor(srgbRed: 0.72, green: 0.08, blue: 0.08, alpha: 1)
   }
 }

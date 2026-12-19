@@ -2,8 +2,8 @@ import Foundation
 import Darwin
 
 protocol RAMReading {
-  /// Returns RAM utilisation in the range 0.0...1.0.
-  func sample() -> Double
+  /// Returns RAM utilisation in the range 0.0...1.0, or nil if unavailable.
+  func sample() -> Double?
 }
 
 struct VMSample: Equatable {
@@ -21,9 +21,9 @@ final class RAMReader: RAMReading {
     self.provider = provider
   }
 
-  func sample() -> Double {
+  func sample() -> Double? {
     let s = provider()
-    guard s.totalPages > 0 else { return 0.0 }
+    guard s.pageSize > 0, s.totalPages > 0 else { return nil }
     let used = s.internalPages &+ s.wiredPages &+ s.compressedPages
     return Double(used) / Double(s.totalPages)
   }

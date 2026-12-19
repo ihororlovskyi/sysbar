@@ -2,8 +2,26 @@ import Foundation
 import Darwin
 
 protocol CPUReading {
-  /// Returns CPU utilisation in the range 0.0...1.0.
-  func sample() -> Double
+  /// Returns CPU utilisation in the range 0.0...1.0, or nil without a valid delta.
+  func sample() -> CPUUsage?
+}
+
+/// Fractions of the same elapsed host ticks. Keep the original total for rounding.
+struct CPUUsage: Equatable, Sendable {
+  let total: Double
+  let system: Double
+  var user: Double { total - system }
+
+  init(total: Double, system: Double) {
+    self.total = min(1, max(0, total))
+    self.system = min(self.total, max(0, system))
+  }
+
+  var breakdown: String {
+    let totalPercent = Int((total * 100).rounded())
+    let systemPercent = Int((system * 100).rounded())
+    return "User \(totalPercent - systemPercent)%, System \(systemPercent)%"
+  }
 }
 
 struct CPUTicks: Equatable {
@@ -17,26 +35,32 @@ struct CPUTicks: Equatable {
 }
 
 final class CPUReader: CPUReading {
-  private let provider: () -> CPUTicks
+  private let provider: () -> CPUTicks?
   private var previous: CPUTicks?
 
-  init(provider: @escaping () -> CPUTicks = CPUReader.readHostTicks) {
+  init(provider: @escaping () -> CPUTicks? = CPUReader.readHostTicks) {
     self.provider = provider
   }
 
-  func sample() -> Double {
+  func sample() -> CPUUsage? {
     let current = provider()
     defer { previous = current }
-    guard let prev = previous else { return 0.0 }
+    guard let current, let prev = previous,
+          current.user >= prev.user, current.system >= prev.system,
+          current.nice >= prev.nice, current.idle >= prev.idle else { return nil }
 
-    let busyDelta = current.busy &- prev.busy
-    let totalDelta = current.total &- prev.total
-    guard totalDelta > 0 else { return 0.0 }
+    let busyDelta = current.busy - prev.busy
+    let totalDelta = current.total - prev.total
+    guard totalDelta > 0 else { return nil }
 
-    return Double(busyDelta) / Double(totalDelta)
+    // Mach counts nice separately. It belongs to User and is already in busyDelta.
+    return CPUUsage(
+      total: Double(busyDelta) / Double(totalDelta),
+      system: Double(current.system - prev.system) / Double(totalDelta)
+    )
   }
 
-  static func readHostTicks() -> CPUTicks {
+  static func readHostTicks() -> CPUTicks? {
     var info = host_cpu_load_info_data_t()
     var count = mach_msg_type_number_t(MemoryLayout<host_cpu_load_info_data_t>.size / MemoryLayout<integer_t>.size)
     let host = mach_host_self()
@@ -47,9 +71,7 @@ final class CPUReader: CPUReading {
       }
     }
 
-    guard kr == KERN_SUCCESS else {
-      return CPUTicks(user: 0, system: 0, idle: 0, nice: 0)
-    }
+    guard kr == KERN_SUCCESS else { return nil }
 
     return CPUTicks(
       user: UInt64(info.cpu_ticks.0),

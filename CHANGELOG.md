@@ -2,18 +2,41 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 0.0.6 candidate and version transition
+
+Minimon uses a patch-only sequence starting with 0.0.6. Future release tags use `v0.0.N`, incrementing only N. About shows the same lowercase `v` prefix once. Bundle versions stay numeric.
+The five earlier
+releases retain their original numbers and tags below. The public
+`v0.1.0-rc3` candidate and `v0.1.0` share the same source tree and count
+once. Local Minimon builds 0.2.1 and 0.2.2 were never published.
+
+Version 0.0.6 sorts below 0.2.0 and those local builds. For a manual update,
+quit the old app and replace it with the new bundle, keeping preferences.
+For Homebrew, wait until the `minimon` cask is published. Then quit SysBar,
+run `brew uninstall --cask sysbar` without `--zap`, and install
+`brew install --cask ihororlovskyi/tap/minimon`. A regular upgrade may skip
+the lower version.
+
+### Added
+
+- CPU graphs in the menu and Dock show User and System from the same peak sample. The menu orders the charts by CPU, GPU and RAM.
+- The About Minimon menu item shows the running version.
+- The Dock shows a filled CPU graph, blue GPU bars or a RAM gauge colored by memory pressure.
+- Optional graphics-only Dock icon for CPU, GPU or RAM, with a saved selection independent of menu bar visibility.
+- Five-minute CPU, GPU and RAM usage history, the current RAM percentage colored by macOS memory pressure, and swap usage. Missing readings leave gaps.
+- A monochrome chip icon with an M-shaped trace.
+
 ### Changed
 
-- Renamed from `sysbar` to `minimon`: app name, bundle, Xcode project, target, scheme, folders, scripts, CI artifacts, and the Homebrew cask. The release bundle is `minimon.app`, the release zip is `minimon-<version>.zip`, the GitHub release title is `minimon <tag>`, and the cask is `minimon`. Menu items read `About minimon` and `Quit minimon`.
+- Renamed the app to Minimon. The project, target and scheme use `minimon`. Release builds produce `minimon.app` and `minimon-<version>.zip`.
 - `CFBundleIdentifier` is now `com.ihororlovskyi.minimon` (was `com.ihororlovskyi.sysbar`), and `UserDefaults` keys moved from `sysbar.*` to `minimon.*`. Unlike the previous rename, settings are migrated: on first launch the app copies metric visibility and the refresh interval from the old `com.ihororlovskyi.sysbar` domain once, unless the new domain already has its own values. The old domain is left untouched.
 - The release-date `Info.plist` key is now `MinimonReleaseDate` (was `SysbarReleaseDate`), and the snapshot re-record switch is `MINIMON_SNAPSHOT_RECORD=1` (was `SYSBAR_SNAPSHOT_RECORD`).
 - GitHub repository renamed `ihororlovskyi/sysbar` → `ihororlovskyi/minimon`. The `About` panel link and the changelog links point at the new slug; GitHub still serves the old URL via redirect.
-- Upgrading: `brew upgrade` moves Homebrew installs from the `sysbar` cask to `minimon`. Manual installs need the old `sysbar.app` dragged to Trash. Launch at Login registered by `sysbar.app` does not carry over: turn it on again in `minimon`. Because the build is ad-hoc signed, the first launch of `minimon.app` again needs right-click → `Open`.
+- Launch at Login requires re-enabling in Minimon. The published Homebrew cask remains `sysbar` until the tap migration.
 
 ## [0.2.0] — 2026-07-27
 
